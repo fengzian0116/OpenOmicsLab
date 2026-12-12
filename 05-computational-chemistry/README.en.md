@@ -1,12 +1,16 @@
 # 05 · Writing a computational chemistry paper
 
-[中文](README.md) · **Download Word**　[English](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.en.docx)　[中文](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.zh-CN.docx)　[Bilingual](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.bilingual.docx)　[All editions](docs/README.md)
+[中文](README.md) · **Illustrated DOCX**　[English, 100 pages](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.en.docx)　[中文](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.zh-CN.docx)　[Bilingual, 199 pages](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.bilingual.docx)　[All editions](docs/README.md)
+
+![Class examples. Twelve cards become two, four trajectories are compared and a barrier is read in both directions.](docs/figures/cover.png)
 
 **Your assignment is a research manuscript.** Choose one of [three applied studies](docs/manuscript.en.md). Trace a figure to the data, prepare your own plot and write the first Results paragraph. Use the [writing and submission exercises](docs/submission.en.md) to specify the new evidence your own study would add.
 
 [A　Finding the KLHL41 ligand EN10 by virtual screening](docs/application-screening.en.md) · [B　Docking and molecular dynamics of menthol and TRPV5](docs/application-docking-md.en.md) · [C　Quantum chemistry, conformational exchange and fluorescence](docs/application-quantum.en.md)
 
 **First session?** Follow the [setup below](#first-run) and run the [classroom example](docs/manuscript.en.md#orientation). For a first encounter with statistics or quantum chemistry, try [what one point represents](docs/foundations.en.md) and [reading a plot](docs/first.en.md). Optional assignments include [advanced labs](docs/advanced.en.md) and a [short report](docs/capstone.en.md).
+
+**Start with the figures**　[Page 7, screening and validation](docs/application-screening.en.md#ahit) · [Page 17, docking and MD starts](docs/application-docking-md.en.md#bpose) · [Page 27, directional barriers](docs/application-quantum.en.md#cstory). These numbers refer to the English edition. [Preview the illustrations and find the facing pages](docs/README.md#illustrations).
 
 ## Three optional foundation labs
 

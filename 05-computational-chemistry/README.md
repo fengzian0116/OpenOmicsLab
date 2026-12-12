@@ -1,12 +1,16 @@
 # 05 · 计算化学论文实战
 
-[English](README.en.md) · **下载 Word**　[中文版](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.zh-CN.docx)　[English](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.en.docx)　[中英对照版](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.bilingual.docx)　[教材目录](docs/README.md)
+[English](README.en.md) · **下载图解版 DOCX**　[中文版 100 页](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.zh-CN.docx)　[English](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.en.docx)　[中英对照版 199 页](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.bilingual.docx)　[教材目录](docs/README.md)
+
+![第五章课堂示例。12 张卡筛到 2 张、四条模拟轨迹、两个方向的能垒。](docs/figures/cover.png)
 
 **这门课的作业是一篇研究论文初稿。** 从[三篇应用论文的任务单](docs/manuscript.md)中选一篇。跟着作者找原始数据，自己画一张图、写一段结果，再用[写作与投稿练习](docs/submission.md)说明自己的研究可以新增什么证据。
 
 [A　虚拟筛选找到 KLHL41 配体 EN10](docs/application-screening.md)　·　[B　分子对接与分子动力学解释薄荷醇对 TRPV5 的作用](docs/application-docking-md.md)　·　[C　量子化学解释构象互变与荧光定量](docs/application-quantum.md)
 
 **第一次上机？** 先按[下方说明](#先跑一次)安装，再运行[课堂示例](docs/manuscript.md#orientation)。没学过统计学或量子化学，可先读[一个点代表什么](docs/foundations.md)和[不用安装软件的读图题](docs/first.md)。[进阶实验](docs/advanced.md)和[短报告](docs/capstone.md)供选做。
+
+**翻到这三页看图**　[第 7 页，筛选与验证](docs/application-screening.md#ahit)　·　[第 17 页，对接与模拟的起点](docs/application-docking-md.md#bpose)　·　[第 27 页，双向能垒](docs/application-quantum.md#cstory)。这里用的是单语版页码。[图解预览与对照版页码](docs/README.md#illustrations)
 
 ## 三个可选基础实验
 

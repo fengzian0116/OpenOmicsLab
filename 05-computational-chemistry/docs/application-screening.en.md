@@ -11,6 +11,10 @@
 
 The authors sought a small molecule that could bind the muscle-associated protein KLHL41. A molecule that binds a partner is called a ligand. EN10 is the identifier of one compound. The paper goes on to investigate its applications. We will trace the evidence for calling it a ligand.
 
+![A1   Yim et al., Figs. 1–2. The authors tested 34 candidates. The lower panel lists checks on EN10.](figures/a1.en.png)
+
+*A1   Yim et al., Figs. 1–2. The authors tested 34 candidates. The lower panel lists checks on EN10.*
+
 ### For your first screen
 
 Imagine sorting 230,000 micrographs. Color narrows the field, cell outlines narrow it again and a reviewer sets aside 34 images. Are all 34 positive? You would want an independent stain. A docking score similarly helps prioritize compounds. A separate observation is needed to support the biological claim.
@@ -64,6 +68,10 @@ For each stage, record counts for input, success, failure, unique records and se
 ## A4   Select two distinct molecules from six poses
 
 Suppose one photographer submits three pictures and wins both top places. If you have room for two photographers, how many distinct invitations would that produce? A docking program can likewise return many poses per molecule. Decide what takes up one place before ranking.
+
+![A4   Teaching scores. Circle the best pose for each ID before filling the two places.](figures/a4.en.png)
+
+*A4   Teaching scores. Circle the best pose for each ID before filling the two places.*
 
 ### Group by identifier in Python
 
@@ -182,6 +190,10 @@ Six images of one leaf tell you something different from images of six independe
 ### Work through an error bar
 
 For 18, 22 and 20, subtract the mean of 20. Squaring −2, 2 and 0 gives a sum of 8. Divide by 3 − 1 and take the square root to get a sample SD of 2. Dividing by 3 instead gives a population SD of about 1.63. The paper labels its bars SD. Compare both calculations with the file and keep the discrepancies.
+
+![A8   Teaching data. Six readings and two means at left. The interval at right is for C04 minus control.](figures/a8.en.png)
+
+*A8   Teaching data. Six readings and two means at left. The interval at right is for C04 minus control.*
 
 ### How does a two-sided test work?
 

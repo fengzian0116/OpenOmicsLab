@@ -11,6 +11,10 @@
 
 Think of TRPV5 as a tiny doorway for calcium ions. Measuring current is like counting traffic through the door. A snapshot shows what is near the entrance. Docking tries possible positions for a suitcase. A simulation follows movement under a model. The doorframe can look steady even as traffic changes.
 
+![B1   Orange dots indicate positions only. Compare a predicted pose with the reported MD start. Shapes and counts are schematic.](figures/b1.en.png)
+
+*B1   Orange dots indicate positions only. Compare a predicted pose with the reported MD start. Shapes and counts are schematic.*
+
 | Panel | Evidence | Claim it can support |
 | --- | --- | --- |
 | Figure 1 | Rabbit TRPV5 current recordings | Current changes under the tested conditions. |
@@ -125,6 +129,10 @@ A plateau can describe relatively steady Cα deviations within a specified windo
 ```
 
 Open the workbook containing `70759` and select `Figure S9-panel e`. Row 1 gives units. A is time in ns. Columns B–E are Cα RMSD in Å for four runs. A2 is 0, A5002 is 500 and the spacing is 0.1 ns.
+
+![B5   Start at row 2 and advance by 0.1 ns per row. Including both endpoints gives 5002 − 202 + 1 frames.](figures/b5.en.png)
+
+*B5   Start at row 2 and advance by 0.1 ns per row. Including both endpoints gives 5002 − 202 + 1 frames.*
 
 ### Optional paper calculation
 
@@ -249,6 +257,10 @@ In `paper/compare/aligned.csv` check `delta_A`. The script multiplies nm by 10 t
 ### A worked example using exercise B
 
 **Methods**   We summarized four invented Cα RMSD traces separately from 10, 20 and 50 ns to 500 ns. Each statistic was a within-run median. The three windows shared observations.
+
+![B10   The classroom series has one frame per ns. Overlapping windows reuse the same frames.](figures/b10.en.png)
+
+*B10   The classroom series has one frame per ns. Overlapping windows reuse the same frames.*
 
 **Results**   In run 1 the medians were 1.976, 1.975 and 1.987 Å. The median for this run changed little across the selected windows. This measurement alone cannot determine whether the pore was blocked.
 

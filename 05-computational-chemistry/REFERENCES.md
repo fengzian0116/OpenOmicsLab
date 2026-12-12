@@ -43,9 +43,9 @@ The remaining pinned packages are grouped by distribution metadata and license f
 - Apache-2.0 OR BSD-2-Clause — packaging.
 - Apache-2.0 — tzdata. Time-zone data has its own notices.
 
-本章文字、代码、自编练习表和由脚本生成的十幅示例图适用[仓库 MIT 许可](../LICENSE)。仅链接第三方资料。未收录论文插图、第三方教程、研究数据或软件包。使用或再分发依赖时请另查其条款。
+本章文字、代码、自编练习表、十幅原有图表、九幅教学图解和封面图适用[仓库 MIT 许可](../LICENSE)。仅链接第三方资料。未收录论文插图、第三方教程、研究数据或软件包。使用或再分发依赖时请另查其条款。
 
-The chapter text, scripts, original exercise tables and ten plots generated here follow the [repository MIT license](../LICENSE). External materials are linked only. No paper figures, third-party tutorials, research datasets or software distributions are included. Third-party terms remain separate.
+The chapter text, scripts, original exercises, ten plots, nine explanatory figures and the cover graphic follow the [repository MIT license](../LICENSE). External materials are linked only. No paper figures, third-party tutorials, research datasets or software distributions are included. Third-party terms remain separate.
 
 ## 三篇应用论文与复核材料 · Three applied studies and their data
 
@@ -64,3 +64,34 @@ All three papers appeared in 2026. [Page 655 of the June 2026 release](https://u
 三篇原文均标注 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。本仓库只提供来源链接、原创课程、练习数据和代码。下载补充材料或归档文件前请查看各自的署名、使用与再发布条款。
 
 Each article carries a [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) notice. The chapter links to the sources and supplies original instruction, exercises and code. Check individual terms for attribution, use and redistribution of supplementary and archived materials.
+
+<a name="illustrated-edition"></a>
+## 图解版插图来源与重绘 / Sources and redraw instructions
+
+[图解版目录 / Illustrated editions](docs/README.md#illustrations) · [绘图代码 / Plotting script](scripts/illustrations.py) · [原图文件 / Image files](docs/figures)
+
+| 页内编号 / Figure | 来源与范围 / Basis and scope |
+|---|---|
+| 封面 / Cover | 从 [12 张教学卡](inputs/teaching-screen.csv)、[四条虚构曲线和模型 M1](scripts/application_models.py)画出的缩略示意。封面 A 的 12 → 2 只用于课堂。 / Miniatures of the twelve teaching cards, four synthetic traces and model M1. The cover counts refer to the exercise. |
+| A1 | 按 [Yim 等](https://doi.org/10.1038/s41467-026-73252-4)图 1 的入围数和图 2 的实验类型重新组织。 / A new layout for the reported counts and evidence types in Figures 1 and 2. |
+| A4、A8 | [虚构的六个姿势](docs/application-screening.md#aposes)与 [55 °C 课堂读数](docs/application-screening.md#astats)。 / [Six invented scores](docs/application-screening.en.md#aposes) and a [teaching example with two independent groups](docs/application-screening.en.md#astats). |
+| B1、B5 | 按 [Méndez-Reséndiz 等](https://doi.org/10.1038/s41467-026-70759-8)的方法绘制起点示意，按补图 S9e 对应工作表标出时间和行号。 / Original schematic of the reported arrangements and a row locator for S9e. No atom-level model or measured trajectory is shown. |
+| B10 | [课堂曲线一](docs/application-docking-md.md#bwrite)的三个时间窗口，采样间隔为 1 ns。 / [One synthetic trace](docs/application-docking-md.en.md#bwrite) sampled at 1 ns intervals in three overlapping windows. |
+| C1、C10 | [模型 M1](docs/application-quantum.md#cformula)的假设自由能与另设的[三瓶样品](docs/application-quantum.md#cpredict)。 / [Illustrative free energies](docs/application-quantum.en.md#cformula) and [three invented mixtures](docs/application-quantum.en.md#cpredict). |
+| C9 | 直线按 [Xu 等](https://doi.org/10.1038/s41467-026-69109-5)补充材料第 46 页的校准式绘制。信号比 0.97378 为课堂假设值。 / Line plotted from the equation on page 46 of the supplement with an invented example reading. |
+
+完成[环境安装](README.md#先跑一次)后，从仓库根目录执行下列命令。默认离线绘制 1 张封面图、9 张中文图和 9 张英文图，保存至 `05-computational-chemistry/results/illustrations/`。相同文件名会覆盖。绘制中文图需要微软雅黑、思源黑体或 Noto Sans CJK 等可用字体。没有中文字体时可加 `--lang en`。
+
+After [setup](README.en.md#first-run), run one command from the repository root. The default offline run writes a cover and nine figures per language to `05-computational-chemistry/results/illustrations/`. Matching filenames are replaced. For English only, append `--lang en`. For Chinese, install a supported font such as Microsoft YaHei or Noto Sans CJK.
+
+**PowerShell**
+
+```powershell
+& $py "$c/scripts/illustrations.py"
+```
+
+**WSL2 Bash**
+
+```bash
+"$py" "$c/scripts/illustrations.py"
+```
