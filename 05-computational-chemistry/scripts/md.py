@@ -21,11 +21,11 @@ def check_spacing(x, box):
     return float(pairs.min())
 
 
-def build(box, cutoff):
+def build(box, cutoff, seed=SEED):
     require(1.7 <= box <= 2.0, "box must be 1.7 to 2.0 nm")
     require(0.72 <= cutoff < box / 2, "need 0.72 nm <= cutoff < box/2")
     coords = np.indices((4, 4, 4)).reshape(3, -1).T + 0.5
-    coords = coords * (box / 4) + np.random.default_rng(SEED).uniform(-0.02, 0.02, (N, 3))
+    coords = coords * (box / 4) + np.random.default_rng(seed).uniform(-0.02, 0.02, (N, 3))
     nearest = check_spacing(coords, box)
 
     system = mm.System()
@@ -49,14 +49,14 @@ def context(system, integrator):
     return mm.Context(system, integrator, platform, {"Threads": "1"})
 
 
-def prepare(system, coords):
+def prepare(system, coords, seed=SEED):
     integrator = mm.LangevinMiddleIntegrator(TEMP * u.kelvin, 5 / u.picosecond,
                                             1 * u.femtosecond)
-    integrator.setRandomNumberSeed(SEED)
+    integrator.setRandomNumberSeed(seed)
     ctx = context(system, integrator)
     ctx.setPositions(coords * u.nanometer)
     mm.LocalEnergyMinimizer.minimize(ctx, 10 * ENERGY / u.nanometer, 150)
-    ctx.setVelocitiesToTemperature(TEMP * u.kelvin, SEED + 1)
+    ctx.setVelocitiesToTemperature(TEMP * u.kelvin, seed + 1)
     integrator.step(1000)
     state = ctx.getState(positions=True, velocities=True)
     x = state.getPositions(asNumpy=True).value_in_unit(u.nanometer)
