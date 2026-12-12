@@ -13,6 +13,10 @@ Imagine a spring door with a chair on each side. How comfortable each chair is i
 
 Rotation around a single bond can be sufficiently hindered to give long-lived forms called atropisomers. Xu and colleagues label two relative arrangements syn and anti. Inspect their drawings, then trace each form to the corresponding minimum on an energy diagram.
 
+![C1   Invented energies along a conformational coordinate. The two arrows reach the same transition state from different minima.](figures/c1.en.png)
+
+*C1   Invented energies along a conformational coordinate. The two arrows reach the same transition state from different minima.*
+
 | Panel | What to inspect | What to ask |
 | --- | --- | --- |
 | 1d–f | Exchange times and NMR for 22-NB and 11-NB | How can rotation affect spectral averaging? |
@@ -208,6 +212,10 @@ Read [Figure 4](https://www.nature.com/articles/s41467-026-69109-5/figures/4). F
 
 The calibration on [supplementary page 46](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-69109-5/MediaObjects/41467_2026_69109_MOESM1_ESM.pdf#page=46) is specific to the authors’ system. Let R be I₃₆₅ divided by I₃₄₂ and x the percentage of syn. From R = 1.49628 − 0.01045 × x, obtain x = (1.49628 − R) / 0.01045. Here x ranges from 0 to 100.
 
+![C9   Line from the published equation. Move right from the invented ratio 0.97378, then down to read the syn fraction.](figures/c9.en.png)
+
+*C9   Line from the published equation. Move right from the invented ratio 0.97378, then down to read the syn fraction.*
+
 **Python**
 
 ```python
@@ -242,6 +250,10 @@ errors = [p - x for p, x in zip(predicted, known, strict=True)]
 print(errors)
 print(round(sum(abs(e) for e in errors) / len(errors), 2))
 ```
+
+![C10   Three invented samples. A leftward bar means underestimation. Inspect each error before averaging.](figures/c10.en.png)
+
+*C10   Three invented samples. A leftward bar means underestimation. Inspect each error before averaging.*
 
 Predictions are 22%, 47% and 83%. Prediction minus known composition gives +2, −3 and +3 percentage points. The signed mean is about +0.67 because opposite errors cancel. The mean absolute error is 2.67 percentage points and describes the magnitude of a typical error.
 
