@@ -1,16 +1,16 @@
-# 05 · Computational chemistry
+# 05 · Writing a computational chemistry paper
 
-[中文](README.md) · [Measurements and tolerances](docs/validation.md) · [References and licenses](REFERENCES.md)
+[中文](README.md) · **Download Word**　[English](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.en.docx)　[中文](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.zh-CN.docx)　[Bilingual](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.bilingual.docx)　[All editions](docs/README.md)
 
-**Studying biology without statistics or quantum chemistry?** Start with [what one point represents](docs/foundations.en.md). Work out a mean, a paired difference and a similarity score on paper. Then choose a lab and finish with [five papers published in 2026](docs/papers-2026.en.md).
+**Your assignment is a research manuscript.** Choose one of [three applied studies](docs/manuscript.en.md). Trace a figure to the data, prepare your own plot and write the first Results paragraph. Use the [writing and submission exercises](docs/submission.en.md) to specify the new evidence your own study would add.
 
-**New to the command line?** Start with [a paper exercise](docs/first.en.md), then set up the environment below. Use [the environment check and first plot](docs/first.en.md) to verify the setup. All three labs share it.
+[A　Finding the KLHL41 ligand EN10 by virtual screening](docs/application-screening.en.md) · [B　Docking and molecular dynamics of menthol and TRPV5](docs/application-docking-md.en.md) · [C　Quantum chemistry, conformational exchange and fluorescence](docs/application-quantum.en.md)
 
-**Finished the three labs?** The [advanced labs](docs/advanced.en.md) compare five starting states, four fingerprint settings and two basis sets. The [capstone](docs/capstone.en.md) asks you to deliver a short report another reader can verify from CSV files.
+**First session?** Follow the [setup below](#first-run) and run the [classroom example](docs/manuscript.en.md#orientation). For a first encounter with statistics or quantum chemistry, try [what one point represents](docs/foundations.en.md) and [reading a plot](docs/first.en.md). Optional assignments include [advanced labs](docs/advanced.en.md) and a [short report](docs/capstone.en.md).
 
-Two simulations produce almost identical temperature curves, yet their largest energy deviations differ by a factor of about 16. Could you pick a time step from temperature alone?
+## Three optional foundation labs
 
-In a project with several stages of computation, we mapped each figure back to its data table, plotting script and software versions. That made it possible to trace a point on a graph to a number, change one condition and see whether the conclusion held. These three independent labs let you try that approach on a CPU. Start with any one.
+Match each figure to its source table, plotting script and software versions. Trace one point to a row of data and change one condition to see whether the conclusion holds. Each of the following three labs runs on a CPU. Start with any one.
 
 | Question | Change one thing | Evidence you can check |
 |---|---|---|
@@ -18,7 +18,7 @@ In a project with several stages of computation, we mapped each figure back to i
 | Who comes second in a [2D search](scripts/similarity.py)? | Fingerprint radius | Scores, ranks and ties after removing duplicates |
 | Where does [hydrogen](scripts/h2.py) reach its lowest energy? | Distance between grid points | Two curves with a shared energy zero |
 
-The examples use inert particles, everyday small molecules and H₂. There are no biological targets, candidate libraries or activity predictions. All figures come from the calculations in this chapter.
+The foundation labs use model particles, simple molecules and H₂. Paper workshops use invented data for demos. Readers may optionally analyze published data. [Validation](docs/validation.md) · [Sources and licenses](REFERENCES.md)
 
 ## First run
 
@@ -263,7 +263,7 @@ In `results/extra/h2/summary.json` the fine-grid minimum moves to 0.73 Å. At 0.
 
 Record the parameter you changed, the size of the change with the file and column that support it, and a question the calculation leaves open. For example, “Increasing the step from 1 fs to 4 fs increased the largest change in `total_kJ_mol` from the first frame by about a factor of 16. This 1 ps comparison cannot establish long-term stability.” See the [run record](docs/validation.md) for precision, resource use and test coverage.
 
-## Optional · What can you reproduce from 2026 papers in JCR Q1 journals?
+## Optional reading · Five more studies from 2026 in JCR Q1 journals
 
 The [paper guide](docs/papers-2026.en.md) provides DOIs, category pages, inputs, commands, pitfalls and interpretation. Journal selection uses the 2025 JIF in the specified categories from the June 2026 release. These partial reproduction plans have input checks and synthetic code tests. We did not run the paper analyses.
 

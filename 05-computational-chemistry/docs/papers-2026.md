@@ -1,4 +1,4 @@
-# 章末选做 · 把 五篇 2026 年论文拆成能核查的问题
+# 章末选做 · 把五篇 2026 年论文拆成能核查的问题
 
 [English](papers-2026.en.md) · [第五章](../README.md) · [先修课](foundations.md) · [输入脚本](../scripts/paper_inputs.py) · [计算脚本](../scripts/papers_2026.py) · [自造数据测试](../tests/test_papers_2026.py)
 

@@ -99,3 +99,35 @@ Two more fresh environments used the same lock on the same machine. Below are se
 [进阶测试](../tests/test_study.py)还验证在错误目录启动会报错、删去图后能重绘、三份绘图表各被修改时拒绝重绘。摘要用来检测一次运行后文件是否变化。未开展真人学习效果评估，未测平台与时长限制同上。
 
 The [advanced suite](../tests/test_study.py) also checks wrong-directory startup, recreation of missing plots and refusal to redraw after changing any of the three plot tables. Digests detect file changes after a run. No human learning study was conducted. The platform and duration limits above still apply.
+
+## 2026-12-13 · 三篇应用研究课堂演练 / Applied workshops
+
+对[课程代码版本](https://github.com/fengzian0116/OpenOmicsLab/tree/2cd66cd830934ba2ee23ebf881b4e28d21c569fe/05-computational-chemistry)分别从全新目录运行。两端均使用 Python 3.11.18 和本章锁定依赖。从仓库根目录，先按[上机页](manuscript.md#orientation)设定变量。
+
+The [course code revision](https://github.com/fengzian0116/OpenOmicsLab/tree/2cd66cd830934ba2ee23ebf881b4e28d21c569fe/05-computational-chemistry) ran in separate clean directories under Python 3.11.18 with the chapter's locked packages. Set the variables in [your first session](manuscript.en.md#orientation) at the repository root.
+
+**Windows PowerShell**
+
+```powershell
+& $py -m unittest discover -s "$c/tests" -p "test_*.py" -v
+```
+
+**WSL2 Bash**
+
+```bash
+"$py" -m unittest discover -s "$c/tests" -p "test_*.py" -v
+```
+
+| 检查 / Check | Windows | WSL2 |
+|---|---:|---:|
+| 全章离线测试 / All offline tests | 35/35 | 35/35 |
+| 其中应用课 / Applied tests included above | 12/12 | 12/12 |
+| `--demo first`，各方向 / Tracks A, B and C | 3/3 | 3/3 |
+
+核对两个平台的七份课堂 CSV，最大数值绝对差小于 2 × 10⁻¹⁵。分别解码三组 PNG 后，两端的 RGB 像素一致。文件编码、压缩和摘要可能不同。A 的课堂差值为 28 个百分点，B 的第一次运行在 20 ns 起保留 481 帧，C 的 M1 从 syn 出发约为 0.01844 秒。
+
+Across seven classroom CSV files, the largest absolute numeric difference was below 2 × 10⁻¹⁵. All three pairs of decoded RGB images matched pixel for pixel. Compression and file digests can differ. Cross-checks include a 28 percentage point contrast in A, 481 frames for the first 20 ns cutoff in B and about 0.01844 s for M1 starting from syn in C.
+
+三份作者工作簿只查版本、摘要、列和数据结构。B 另查四份归档文本及其标识。没有运行作者数据的 `--run`、整库筛选、长轨迹分析或论文的电子结构计算。课堂数据不能作为论文结果。
+
+For the three author workbooks we checked versions, digests, columns and data structure. We also inspected identifiers in four small archived text files for B. No paper `--run` analysis, library screen, long trajectory analysis or electronic structure calculation on the paper molecules was executed. Teaching data cannot serve as research findings.

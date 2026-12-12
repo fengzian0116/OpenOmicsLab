@@ -1,16 +1,16 @@
-# 05 · 计算化学入门
+# 05 · 计算化学论文实战
 
-[English](README.en.md) · [计算记录与容差](docs/validation.md) · [参考资料与许可](REFERENCES.md)
+[English](README.en.md) · **下载 Word**　[中文版](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.zh-CN.docx)　[English](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.en.docx)　[中英对照版](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.bilingual.docx)　[教材目录](docs/README.md)
 
-**生物学专业，没学过统计学或量子化学？** 从[一个点究竟代表什么](docs/foundations.md)开始。拿纸笔算一次平均数、配对差和相似度，再选一课。学完可以直接读[章末的五篇 2026 年论文](docs/papers-2026.md)。
+**这门课的作业是一篇研究论文初稿。** 从[三篇应用论文的任务单](docs/manuscript.md)中选一篇。跟着作者找原始数据，自己画一张图、写一段结果，再用[写作与投稿练习](docs/submission.md)说明自己的研究可以新增什么证据。
 
-**第一次接触命令行？** 先做[不用安装软件的读图题](docs/first.md)，再按下方说明建环境。装好后用[环境自检与第一张图](docs/first.md)核对输出。三课共用一套环境。
+[A　虚拟筛选找到 KLHL41 配体 EN10](docs/application-screening.md)　·　[B　分子对接与分子动力学解释薄荷醇对 TRPV5 的作用](docs/application-docking-md.md)　·　[C　量子化学解释构象互变与荧光定量](docs/application-quantum.md)
 
-**已经跑过三课？** 进入[进阶实验](docs/advanced.md)，比较五个粒子盒初态、四种分子指纹设置和两套基组。然后按[结课研究](docs/capstone.md)交付一份从 CSV 就能独立复算的短报告。
+**第一次上机？** 先按[下方说明](#先跑一次)安装，再运行[课堂示例](docs/manuscript.md#orientation)。没学过统计学或量子化学，可先读[一个点代表什么](docs/foundations.md)和[不用安装软件的读图题](docs/first.md)。[进阶实验](docs/advanced.md)和[短报告](docs/capstone.md)供选做。
 
-两次模拟的温度曲线几乎重合，能量偏差却相差约 16 倍。只看温度，你会选哪个步长？
+## 三个可选基础实验
 
-在一次多阶段计算项目中，我们把每张图对应到原始表、生成脚本和软件版本。复核时，最有用的往往是能沿着一张图找到一行数字，再只改一个条件，看看原结论还站不站得住。这一章把这个办法缩小到普通 CPU 上能完成的三个实验。三课互相独立，任选一课即可。
+把每张图对应到原始表、生成脚本和软件版本。从图上的一个点追到一行数字，再只改一个条件，看看原结论还站不站得住。以下三个基础实验都能用普通 CPU 完成，任选一课即可。
 
 | 你要回答的问题 | 只改一件事 | 可自行核对的证据 |
 |---|---|---|
@@ -18,7 +18,7 @@
 | [二维检索](scripts/similarity.py)的第二名稳吗？ | 分子指纹半径 | 去重后的分数、名次和并列 |
 | [氢分子](scripts/h2.py)的最低点在哪？ | 键长网格间距 | 两个网格共用零点的能量曲线 |
 
-本章只用自建惰性粒子、普通小分子和 H₂。没有真实靶点、候选库或活性预测。图均由本章数据生成。
+基础实验使用自建粒子、常见小分子和 H₂。论文课只用自造数据演示，原文复算留给读者选做。[验证记录](docs/validation.md)　[参考资料与许可](REFERENCES.md)
 
 ## 先跑一次
 
@@ -263,7 +263,7 @@ uv pip check --python "$py"
 
 写下改了哪个参数、在什么文件的哪一列看到了多大变化、这次计算回答不了什么。例如，“把步长从 1 fs 增到 4 fs，`total_kJ_mol` 相对首帧的最大偏差约增到 16 倍。1 ps 的对照还不足以说明长期稳定性。” [实测记录](docs/validation.md)列出了精度、资源和测试边界。
 
-## 章末选做 · 2026 年 JCR Q1 期刊论文能复现到哪一步？
+## 章末选做 · 另五篇 2026 年 JCR Q1 期刊论文
 
 [五篇论文的操作手册](docs/papers-2026.md)列出 DOI、分区页码、原始文件、命令、注意事项和误差判读。按 2026 年 6 月发布的 2025 JIF 及所列学科选刊。这里提供局部复现方案，已检查输入并用自造数据测试代码，未运行论文分析。
 
