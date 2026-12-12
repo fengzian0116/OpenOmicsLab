@@ -14,6 +14,9 @@ Rscript --vanilla lab.R advanced all
 Rscript --vanilla gallery.R
 Rscript --vanilla 01-bulk/paired-study.R
 Rscript --vanilla tests/reproduce.R --geo
+Rscript --vanilla tests/figures.R 04-1 04-2 04-3
+Rscript --vanilla papers.R 4 1 --chr22
+# Rscript --vanilla papers.R 4 1 --autosomes  (~2.16 GB)
 ```
 
 | Check | Local result | Limits |
@@ -23,6 +26,7 @@ Rscript --vanilla tests/reproduce.R --geo
 | `lab.R advanced all` | Four advanced scripts passed their built-in checks | The constructed counterexamples do not estimate real-world frequencies |
 | `01-bulk/paired-study.R` | Read real counts from airway and fit paired, unpaired and leave-one-donor-out models | Reanalysis of eight samples from four donors |
 | `tests/reproduce.R` | Ran all twelve case scripts and one GEO extension, checking exit status, output graphics and case-specific numbers | Thirteen executions include two levels of one study. They cover **twelve studies with targeted analyses**. Complete reproduction of every paper remains unverified |
+| [Chapter 4 figure labs](../04-post-gwas/papers/README.en.md) | Workbooks passed 14, 16 and 17 named checks. The genome extension matched 2,956 chromosome 22 records and 147,256 across all 22 autosomes | Summary statistics only. A matched discrepancy is a regression test of the audit, not agreement with the paper |
 
 The paper integration checks need internet access or verified cached inputs. The default excludes 03-2. Include it with `--endometriosis` only for uses meeting the [EndoRISE terms](../03-spatial/papers/haney.en.md). `--geo` adds the bone matrix analysis. See `results/reproduction/runs.csv`. Source attachments, detailed outputs and controlled records stay outside version control.
 

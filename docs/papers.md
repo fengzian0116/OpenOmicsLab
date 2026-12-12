@@ -13,6 +13,8 @@ source("papers.R", encoding = "UTF-8")
 paper()                              # 列出 12 篇，不下载
 paper(1, 3, install = TRUE)          # 第一章第三篇
 # paper(3, 1, geo = TRUE, install = TRUE)  # 可选，另下约 92.4 MB
+# paper(4, 2, figures=TRUE, install=TRUE)
+# paper(4, 1, genome="chr22", install=TRUE)
 ```
 
 控制台最后一行给出第一张图的位置。`paper(2)` 只看第二章目录。也可以在终端执行 `Rscript --vanilla papers.R 4 3 --install`。没有一个默认按钮会自动下载全部论文数据。第 03-2 篇涉及 EndoRISE 的内异症研究用途限制，请先阅读[详细说明](../03-spatial/papers/haney.md)。
@@ -30,9 +32,9 @@ paper(1, 3, install = TRUE)          # 第一章第三篇
 | [03-1 骨组织空间结构](../03-spatial/papers/lin.md) | 10-02 | [Lin 等](https://doi.org/10.1038/s41467-026-77518-9) | 15 张表与 5 张切片的 10x 矩阵 → 29,290 个点位的质控核验、空间图与构成敏感性 |
 | [03-2 内异症区域比较](../03-spatial/papers/haney.md) | 10-09 | [Haney 等](https://doi.org/10.1038/s41467-026-78453-5) | 4 张统计表 → 图 2j、4h、5g、5h 的复算及图注差异。限符合条件的研究用途 |
 | [03-3 空间分区基准](../03-spatial/papers/zhao.md) | 11-03 | [Zhao 等](https://doi.org/10.1038/s41467-026-78923-w) | 逐点标签、15 份工作簿 → ARI、AMI、NMI 与置换比较 |
-| [04-1 跨祖源证据](../04-post-gwas/papers/README.md) | 11-04 | [Lyu 等](https://doi.org/10.1038/s41467-026-79302-1) | 多表关联统计 → 405 个 TWAS 基因、441 个候选基因中 291 个有额外支持 |
-| [04-2 身高与代谢](../04-post-gwas/papers/README.md) | 11-22 | [Fragoso-Bargas 等](https://doi.org/10.1038/s41467-026-79465-x) | 汇总结果 → 图 5 的 55 个遗传相关和 39 个 IVW 估计，以及跨队列方向核对 |
-| [04-3 SMR 复核](../04-post-gwas/papers/README.md) | 12-03 | [Francis 等](https://doi.org/10.1038/s41467-026-79691-3) | 6,970 组 GWAS 与 eQTL 效应 → 重建 SMR，结合已给 HEIDI 和 TWAS 对照 51 个基因 |
+| [04-1 跨祖源证据](../04-post-gwas/papers/lyu.md) | 11-04 | [Lyu 等](https://doi.org/10.1038/s41467-026-79302-1) | 72,895,448 行汇总结果 → 147,256 条记录逐条匹配、候选基因筛选与证据核对 |
+| [04-2 身高与代谢](../04-post-gwas/papers/height.md) | 11-22 | [Fragoso-Bargas 等](https://doi.org/10.1038/s41467-026-79465-x) | 六幅主图 → 生长轨迹、跨队列比较、39 条 IVW 与两个蛋白平台的 BH 校正 |
+| [04-3 SMR 复核](../04-post-gwas/papers/francis.md) | 12-03 | [Francis 等](https://doi.org/10.1038/s41467-026-79691-3) | 619 条入选位点记录 → 固定效应合并、397 个可信集、160 个 Wilson 区间及 6,970 条 SMR |
 
 ## 选文标准与核查时间
 

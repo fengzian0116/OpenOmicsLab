@@ -21,8 +21,34 @@ local({
     stopifnot(all(vapply(a$doi,function(x) grepl(x,s,fixed=TRUE),logical(1))))
   }
   source("papers.R",local=TRUE,encoding="UTF-8")
+  src <- read.csv("docs/figure-inputs.csv",stringsAsFactors=FALSE)
+  stopifnot(all(src$id %in% a$id),!anyDuplicated(src[c("id","attachment")]),
+            all(src$bytes>0),all(grepl("^[0-9a-f]{64}$",src$sha256)),
+            !anyDuplicated(src$url),all(startsWith(src$url,"https://")))
+  for (key in unique(src$id)) {
+    script <- sub("[.]R$","-figures.R",a$entry[a$id==key])
+    stopifnot(file.exists(script),all(file.exists(file.path(dirname(script),"..","README.md"))))
+  }
+  files <- read.csv("04-post-gwas/papers/gwas-files.csv",stringsAsFactors=FALSE)
+  stopifnot(nrow(files)==132,all(table(files$analysis,files$trait,files$chr)==1),
+            sum(files$bytes)==2164227772,sum(files$bytes[files$chr==22])==30683792,
+            !anyDuplicated(files$path),all(grepl("^[0-9a-f]{64}$",files$sha256)),
+            all(grepl("^[0-9a-f]{40}$",files$git_blob)))
+  # Test cross-allele failure detection without network access. 离线检查翻转等位基因是否被发现。
+  source("04-post-gwas/papers/genome-functions.R",local=TRUE,encoding="UTF-8")
+  raw <- data.frame(MarkerName="22:110:A:C",Allele1="a",Allele2="c",Effect=.2,StdErr=.03,P.value=2e-9)
+  ref <- data.frame(Allele1="A",Allele2="C",Effect=.2,SE=.03,P=2e-9)
+  ref[["Marker Name"]] <- raw$MarkerName
+  ok <- compare_to_paper(raw,ref)
+  ref$Allele1 <- "C"
+  ref$Allele2 <- "A"
+  bad <- compare_to_paper(raw,ref)
+  stopifnot(ok$matched==1L,ok$allele_diff==0L,bad$allele_diff==1L,
+            inherits(try(compare_to_paper(rbind(raw,raw),ref),silent=TRUE),"try-error"))
   stopifnot(inherits(try(paper(9,1),silent=TRUE),"try-error"),
             inherits(try(paper(1,4),silent=TRUE),"try-error"),
+            inherits(try(paper(4,1,figures=TRUE,genome="chr22"),silent=TRUE),"try-error"),
+            inherits(try(paper(4,2,genome="all"),silent=TRUE),"try-error"),
             inherits(try(paper(1,1,geo=TRUE),silent=TRUE),"try-error"))
   message("PASS: 12 distinct entries, 3 per chapter, bilingual links, invalid inputs rejected.")
 })

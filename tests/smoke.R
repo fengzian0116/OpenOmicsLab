@@ -4,7 +4,7 @@ if (.Platform$OS.type == "windows" && !l10n_info()[["UTF-8"]])
   invisible(Sys.setlocale("LC_CTYPE", ".UTF-8"))
 local({
   stopifnot(file.exists("OpenOmicsLab.Rproj"))
-  folders <- c("docs", "handoff", "tests", "01-bulk", "02-single-cell", "03-spatial", "04-post-gwas")
+  folders <- c("docs", "handoff", "tests", "R", "01-bulk", "02-single-cell", "03-spatial", "04-post-gwas")
   files <- c(list.files(pattern = "\\.(R|md)$"),
              list.files(folders, recursive = TRUE, full.names = TRUE, pattern = "\\.(R|md)$"))
   scripts <- grep("\\.R$", files, value = TRUE)

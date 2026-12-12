@@ -14,6 +14,9 @@ Rscript --vanilla lab.R advanced all
 Rscript --vanilla gallery.R
 Rscript --vanilla 01-bulk/paired-study.R
 Rscript --vanilla tests/reproduce.R --geo
+Rscript --vanilla tests/figures.R 04-1 04-2 04-3
+Rscript --vanilla papers.R 4 1 --chr22
+# Rscript --vanilla papers.R 4 1 --autosomes  (~2.16 GB)
 ```
 
 | 检查 | 本机实测 | 能说明什么 |
@@ -23,6 +26,7 @@ Rscript --vanilla tests/reproduce.R --geo
 | `lab.R advanced all` | 四个进阶脚本通过自身测试 | 验证刻意构造的反例，不能估计现实世界的发生率 |
 | `01-bulk/paired-study.R` | 从 airway 读入真实计数，拟合配对、忽略配对与逐人留一分析 | 8 个样本来自 4 位供者，同源再分析 |
 | `tests/reproduce.R` | 分别跑过 12 个案例和 1 套 GEO 扩展。每次检查脚本退出状态、输出图和案例数值 | 13 次执行中有一次是同一篇的深一步分析。**不是 13 篇独立研究或 12 篇全文复现** |
+| [第四章逐图练习](../04-post-gwas/papers/README.md) | 工作簿分别通过 14、16、17 项具名核对。染色体 22 匹配 2,956 条，全 22 条常染色体匹配 147,256 条 | 仅覆盖汇总数据。已知分歧的核对通过表示差异被准确检出，不能算作与论文一致 |
 
 论文集成测试需要网络或已有校验通过的缓存，默认跳过第 03-2 篇。仅当用途满足 [EndoRISE 条款](../03-spatial/papers/haney.md)时使用 `--endometriosis` 加入该项。`--geo` 单独开启骨组织矩阵分析。清单写入 `results/reproduction/runs.csv`。论文原始附件、数值明细和授权数据均不进入版本控制。
 

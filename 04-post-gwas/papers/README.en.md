@@ -2,6 +2,8 @@
 
 [中文](README.md) · [Method guide](../method-guide.en.md) · [Chapter 4](../README.en.md)
 
+**Figure guides** · [Lyu and genome-wide results](lyu.en.md) · [Fragoso-Bargas and growth](height.en.md) · [Francis and bidirectional MR](francis.en.md)
+
 These three exercises read **real aggregate data released by the authors**. Recompute statistical decisions, construct intervals, check overlaps and draw new figures. Recruitment, individual-level genotype QC, genome-wide regression and model training are outside this scope. Describe the work as a targeted reanalysis of published supplementary data. Full independent replication would require additional inputs.
 
 | Suggested order | First online in the journal | First file to open | Question |

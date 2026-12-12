@@ -13,6 +13,8 @@ source("papers.R", encoding = "UTF-8")
 paper()                              # List 12 studies without downloading
 paper(1, 3, install = TRUE)          # Chapter 1, study 3
 # paper(3, 1, geo = TRUE, install = TRUE)  # Optional, about 92.4 MB extra
+# paper(4, 2, figures=TRUE, install=TRUE)
+# paper(4, 1, genome="chr22", install=TRUE)
 ```
 
 The final message points to the first plot. `paper(2)` lists just Chapter 2. A terminal alternative is `Rscript --vanilla papers.R 4 3 --install`. There is no default download of all papers. Exercise 03-2 carries EndoRISE restrictions on the purpose of endometriosis research. Read the [specific terms](../03-spatial/papers/haney.en.md).
@@ -30,9 +32,9 @@ The final message points to the first plot. `paper(2)` lists just Chapter 2. A t
 | [03-1 Spatial bone structure](../03-spatial/papers/lin.en.md) | Oct 2 | [Lin et al.](https://doi.org/10.1038/s41467-026-77518-9) | 15 sheets plus five 10x matrices → QC for 29,290 sites, marker maps and composition sensitivity |
 | [03-2 Endometriosis regions](../03-spatial/papers/haney.en.md) | Oct 9 | [Haney et al.](https://doi.org/10.1038/s41467-026-78453-5) | Four sheets → Figs. 2j, 4h, 5g and 5h and one caption discrepancy. Eligible research only |
 | [03-3 Spatial benchmark](../03-spatial/papers/zhao.en.md) | Nov 3 | [Zhao et al.](https://doi.org/10.1038/s41467-026-78923-w) | Site labels and 15 workbooks → ARI, AMI, NMI and permutation comparisons |
-| [04-1 Multiple ancestries](../04-post-gwas/papers/README.en.md) | Nov 4 | [Lyu et al.](https://doi.org/10.1038/s41467-026-79302-1) | Association tables → 405 TWAS genes and additional support for 291 of 441 candidates |
-| [04-2 Height and metabolism](../04-post-gwas/papers/README.en.md) | Nov 22 | [Fragoso-Bargas et al.](https://doi.org/10.1038/s41467-026-79465-x) | Summary estimates → 55 genetic correlations, 39 IVW estimates in Fig. 5 and cross-cohort effect directions |
-| [04-3 SMR checks](../04-post-gwas/papers/README.en.md) | Dec 3 | [Francis et al.](https://doi.org/10.1038/s41467-026-79691-3) | 6,970 sets of GWAS and eQTL effects → reconstruct SMR and check 51 genes against reported HEIDI and TWAS |
+| [04-1 Multiple ancestries](../04-post-gwas/papers/lyu.en.md) | Nov 4 | [Lyu et al.](https://doi.org/10.1038/s41467-026-79302-1) | 72,895,448 summary records → 147,256 matches, gene selection and supporting evidence |
+| [04-2 Height and metabolism](../04-post-gwas/papers/height.en.md) | Nov 22 | [Fragoso-Bargas et al.](https://doi.org/10.1038/s41467-026-79465-x) | Six main figures → compare ages and cohorts, 39 IVW estimates and BH across two proteomic platforms |
+| [04-3 SMR checks](../04-post-gwas/papers/francis.en.md) | Dec 3 | [Francis et al.](https://doi.org/10.1038/s41467-026-79691-3) | Rebuild fixed effects at 619 selected loci, 397 credible sets, 160 Wilson intervals and 6,970 SMR estimates |
 
 ## Selection and verification
 
