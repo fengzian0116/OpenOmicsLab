@@ -37,6 +37,6 @@ The remaining pinned packages are grouped by distribution metadata and license f
 - Apache-2.0 OR BSD-2-Clause — packaging.
 - Apache-2.0 — tzdata. Time-zone data has its own notices.
 
-本章文字、代码、手写分子表和由脚本生成的三幅示例图适用[仓库 MIT 许可](../LICENSE)。仅链接第三方资料。未收录论文插图、第三方教程、研究数据或软件包。使用或再分发依赖时请另查其条款。
+本章文字、代码、手写分子表和由脚本生成的六幅示例图适用[仓库 MIT 许可](../LICENSE)。仅链接第三方资料。未收录论文插图、第三方教程、研究数据或软件包。使用或再分发依赖时请另查其条款。
 
-The chapter text, scripts, hand-written table and three plots generated here follow the [repository MIT license](../LICENSE). External materials are linked only. No paper figures, third-party tutorials, research datasets or software distributions are included. Third-party terms remain separate.
+The chapter text, scripts, hand-written table and six plots generated here follow the [repository MIT license](../LICENSE). External materials are linked only. No paper figures, third-party tutorials, research datasets or software distributions are included. Third-party terms remain separate.

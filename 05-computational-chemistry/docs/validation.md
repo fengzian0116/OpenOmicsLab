@@ -70,3 +70,32 @@ Paths start at `results/`. Figures come from the Windows default parameters. Bot
 [测试](../tests/test_quick.py)同时确认 8 条错误命令以非零状态退出，包括截断等于半盒长、NaN 盒长、步长为零、查询重复项、表头损坏、指纹位数为零、错误单位和负键长。另用构造值验证跨边界重叠、过大能量偏差、边界最低点和 SCF 失败。未验证 macOS、独立 Linux、GPU、WSL 在线安装或长时模拟。
 
 [Tests](../tests/test_quick.py) require nonzero exits for eight cases covering a cutoff at half the box, NaN box length, zero step, duplicate query, broken header, zero bits, wrong units and negative bond length. Synthetic cases exercise cross-boundary overlap, excessive energy change, a boundary minimum and failed SCF. macOS, standalone Linux, GPU, online dependency installation in WSL and long trajectories remain untested.
+
+## 进阶复核 · Advanced replication
+
+2026-12-13 · [入门自检 / First plot](first.md) · [进阶 / Advanced](advanced.en.md) · [预先方案 / Plan](study-plan.md) · [结课 / Capstone](capstone.en.md)
+
+同一台机器上再建两套空环境并同步相同版本锁。下面是测试程序自身报告的秒数，不含启动外层解释器的时间。每轮先运行原有六项快速测试，再运行六项进阶测试。与上表相比计时范围不同。已用两种终端分别运行自检、单课、总命令与重绘。示例图 4–6 来自 Windows 输出。
+
+Two more fresh environments used the same lock on the same machine. Below are seconds reported by the test runner itself, excluding outer interpreter startup. Each round ran six quick tests then six advanced tests. These timings have a different scope from the earlier table. Both shells ran preflight, individual studies, the combined command and redraw. Figures 4–6 come from Windows.
+
+| 平台 / Platform | 第一轮 / Round 1 (s) | 第二轮 / Round 2 (s) | 通过 / Passed | Median D (ppm) | Range (ppm) |
+|---|---:|---:|---|---:|---:|
+| Windows 11 | 6.562 + 15.446 | 6.627 + 15.005 | 12/12 × 2 | 47.27 | 30.61–74.47 |
+| WSL2 Ubuntu 26.04 | 4.966 + 11.349 | 5.034 + 11.388 | 12/12 × 2 | 47.16 | 30.66–74.54 |
+
+- **MD** · 两边均有 5/5 个正差值，隔帧后符号改变数为 0。从相同 CSV 复算 R、D 和相邻温度相关时用绝对容差 10⁻¹²，允许浮点加和顺序不同。没有用正差值作为测试通过条件。跨平台比较报告每边实测值，不要求轨迹逐帧相等。
+
+  Both systems gave 5/5 positive differences and zero sign changes after thinning. Recomputing R, D and adjacent temperature correlation from the same CSV uses an absolute tolerance of 10⁻¹² for floating-point arithmetic. A positive effect is not required to pass. Compare observed values across systems without demanding frame identity.
+
+- **2D** · 4 个设置共 44 条排名记录。逐一复算 55 对的并列和翻转，整数计数要求精确相等。固定半径 2 缩至 128 位时，4 项换位、3 对严格翻转。半径 1 下两种位数的完整排序一致。
+
+  The four settings yield 44 ranked records. Counts over 55 pairs per setting are exact. Shortening to 128 bits at radius 2 moves four molecules with three strict reversals. At radius 1 the entire order agrees across lengths.
+
+- **H₂** · 两个基组共 242 个收敛点。10、2、1 pm 的最低点依次为 STO-3G 的 75、71、71 pm 和 6-31G 的 75、73、73 pm。保留 0.001 kJ/mol 的换算容差。迭代上限设为 1 的故障练习非零退出，保留失败点，不出图。
+
+  All 242 points converged at the normal cap. For 10, 2 and 1 pm spacing the minima were 75, 71, 71 pm for STO-3G and 75, 73, 73 pm for 6-31G. The conversion tolerance remains 0.001 kJ/mol. Limiting SCF to one cycle returned nonzero, preserved failed points and produced no plot.
+
+[进阶测试](../tests/test_study.py)还验证在错误目录启动会报错、删去图后能重绘、三份绘图表各被修改时拒绝重绘。摘要用来检测一次运行后文件是否变化。未开展真人学习效果评估，未测平台与时长限制同上。
+
+The [advanced suite](../tests/test_study.py) also checks wrong-directory startup, recreation of missing plots and refusal to redraw after changing any of the three plot tables. Digests detect file changes after a run. No human learning study was conducted. The platform and duration limits above still apply.
