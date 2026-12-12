@@ -4,7 +4,16 @@
 
 **Pick a question first.** Case 1 counts genes and modules carefully. Case 2 pools published protein probe correlations across studies and identifies a discrepancy between text and tables. Case 3 redoes multiple-testing correction across three assay types to show how changing the testing family changes results for the same input P values.
 
-These are **targeted result reproductions**. Each starts with published summary workbooks and ends with independent calculations, checks and original plots. Sequencing reads, raw mass spectra, individual clinical records and the complete analyses of the three papers are outside this scope.
+The short exercises start from workbooks. Choose one study to explore figure by figure. Each guide lists inputs, coverage, reading exercises and unresolved questions. Participant access, instrument files and some intermediate matrices still limit full reproduction.
+
+| Study | After `source("papers.R", encoding="UTF-8")` at the root, choose one call | Work performed |
+|---|---|---|
+| [Li · Figures 1–8](li.en.md) | `paper(1, 1, figures=TRUE, install=TRUE)` | Recalculate 97 differential comparisons, change comparators for 1,263 diversity scores and check 28 validation panels |
+| [Barente · Figures 1–6](barente.en.md) | `paper(1, 2, figures=TRUE, install=TRUE)` | Rebuild 4,438 GO tests from annotations and compare two selection strategies |
+| [Lou · Figures 1–4](lou.en.md) | `paper(1, 3, figures=TRUE, install=TRUE)` | Recover differential results and validation metrics and audit inconsistent cutoffs |
+| [Lou · Refit from matrices](lou.en.md) | `paper(1, 3, refit=TRUE, install=TRUE)` | Refit three DESeq2 contrasts, protein and metabolite models, consensus clustering and fixed-panel validation |
+
+Li has a separate academic non-commercial atlas extension. Lou uses published clinical sample matrices. Review the [data boundaries](lou.en.md) first. Keep downloads in a secure local directory.
 
 ## Run first
 

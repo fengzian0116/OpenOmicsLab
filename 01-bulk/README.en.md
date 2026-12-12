@@ -1,7 +1,7 @@
 # 01 · From counts to candidate features
 [中文](README.md) · [Home](../README.en.md) · [Runner](run.R)
 
-**Research cases · [Targeted reproductions from three Q4 2026 papers](papers/README.en.md)** Check blood RNA modules, cross-platform protein correlations and multiple testing in three assays. The lab preserves two secondary discrepancies in the second paper.
+**[Three Q4 2026 case studies](papers/README.en.md)** · [Li, blood networks and validation](papers/li.en.md) · [Barente, GO and model evaluation](papers/barente.en.md) · [Lou, three assays from real matrices](papers/lou.en.md)
 
 **New to omics? Start with the [method guide](method-guide.en.md).** Use report cards, polling stations and a choir to understand the ideas, then check assumptions and common pitfalls against actual outputs.
 

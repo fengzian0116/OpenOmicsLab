@@ -6,12 +6,14 @@ For a first reading exercise, try **01-3**. One supplementary workbook shows why
 
 ## Run one study in R
 
-Open R at the project root. Read the linked lesson and review the terms of use first. `install = TRUE` installs missing CRAN packages for the selected exercise. The first run also downloads inputs from their original sources. Scripts verify SHA-256 on cached files. The repository does not redistribute upstream code or figures.
+Open R at the project root. Read the linked lesson and review the terms of use first. `install = TRUE` installs the selected exercise's missing packages. The Lou refit uses Bioconductor and CRAN. The first run also downloads inputs from their original sources. Scripts verify SHA-256 on cached files. The repository does not redistribute upstream code or figures.
 
 ```r
 source("papers.R", encoding = "UTF-8")
 paper()                              # List 12 studies without downloading
 paper(1, 3, install = TRUE)          # Chapter 1, study 3
+# paper(1, 2, figures=TRUE, install=TRUE)
+# paper(1, 3, refit=TRUE, install=TRUE)
 # paper(3, 1, geo = TRUE, install = TRUE)  # Optional, about 92.4 MB extra
 # paper(4, 2, figures=TRUE, install=TRUE)
 # paper(4, 1, genome="chr22", install=TRUE)
@@ -23,9 +25,9 @@ The final message points to the first plot. `paper(2)` lists just Chapter 2. A t
 
 | Lesson | Online | Paper | Starting point → reproducible result |
 |---|---|---|---|
-| [01-1 Whole-blood networks](../01-bulk/papers/README.en.md) | Oct 12 | [Li et al.](https://doi.org/10.1038/s41467-026-78440-w) | Disease features and assignments → 4,266 distinct features and 21 WGCNA modules |
-| [01-2 Protein platforms](../01-bulk/papers/README.en.md) | Oct 8 | [Barente et al.](https://doi.org/10.1038/s41467-026-78443-7) | 14 comparisons → aggregate 3,311 probe pairs and test cutoffs. Two secondary counts differ from the text |
-| [01-3 Three assays](../01-bulk/papers/README.en.md) | Oct 9 | [Lou et al.](https://doi.org/10.1038/s41467-026-78387-y) | Feature P values → reapply BH and filters for 61 metabolites, 134 RNA features and 0 proteins |
+| [01-1 Whole-blood networks](../01-bulk/papers/li.en.md) | Oct 12 | [Li et al.](https://doi.org/10.1038/s41467-026-78440-w) | 97 contrasts and 28 validation panels. Two AUC discrepancies are retained |
+| [01-2 Protein platforms](../01-bulk/papers/barente.en.md) | Oct 8 | [Barente et al.](https://doi.org/10.1038/s41467-026-78443-7) | 17 workbooks and versioned annotations → 4,438 GO tests and 357 coefficient counts |
+| [01-3 Three assays](../01-bulk/papers/lou.en.md) | Oct 9 | [Lou et al.](https://doi.org/10.1038/s41467-026-78387-y) | Real matrices → DESeq2 refits, consensus clustering and a five-seed fixed-panel benchmark |
 | [02-1 Atlas completeness](../02-single-cell/papers/README.en.md) | Oct 8 | [Miihkinen et al.](https://doi.org/10.1038/s41467-026-78221-5) | Resampling records → Fig. 3G stability medians and sample coverage |
 | [02-2 Classification](../02-single-cell/papers/README.en.md) | Nov 9 | [Madduri et al.](https://doi.org/10.1038/s41467-026-77651-5) | ROC coordinates → 120 AUCs in Fig. 2a and group summaries |
 | [02-3 Cell annotation](../02-single-cell/papers/README.en.md) | Nov 12 | [Kim et al.](https://doi.org/10.1038/s41592-026-03295-4) | 13 atlases and four methods → mean accuracy and ARI, standard errors and paired comparisons |

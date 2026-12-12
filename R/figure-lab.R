@@ -1,6 +1,7 @@
 # Read published quantitative inputs only. Never source code from a downloaded attachment.
 # 只读取论文公开的数据文件，不执行附件中的代码。
-figure_lab <- function(id, attachments) {
+figure_lab <- function(id, attachments, section="figures") {
+  stopifnot(section %in% c("figures","refit","atlas"))
   deps <- c("digest","readxl")
   if(!all(vapply(deps,requireNamespace,logical(1),quietly=TRUE)))
     stop('In R / 请在 R 中运行 install.packages(c("digest","readxl"))')
@@ -16,7 +17,7 @@ figure_lab <- function(id, attachments) {
   number <- sub("^..-","",id)
   base <- file.path("results",paste0(chapter,"-papers"))
   cache <- file.path(base,"cache")
-  out <- file.path(base,paste0("case",number),"figures")
+  out <- file.path(base,paste0("case",number),section)
   for(d in c(cache,out)) dir.create(d,recursive=TRUE,showWarnings=FALSE)
   save <- function(x,name) write.csv(x,file.path(out,paste0(name,".csv")),row.names=FALSE,
                                       fileEncoding="UTF-8")

@@ -1,7 +1,7 @@
 # 01 · 从计数表到候选特征
 [English](README.en.md) · [返回首页](../README.md) · [脚本入口](run.R)
 
-**论文实战 · [2026 年第四季度三篇论文的结果复算](papers/README.md)** 分别复算全血 RNA 模块、跨平台蛋白相关性、三种组学的多重校正。第二篇的两项次要计数与附表不符，教程保留了差异。
+**[2026 年第四季度三篇论文实战](papers/README.md)** · [Li 全血网络与外部验证](papers/li.md) · [Barente 从注释重做 GO 与模型评估](papers/barente.md) · [Lou 从真实矩阵重做三组学分析](papers/lou.md)
 
 **第一次接触组学？先读[方法指南](method-guide.md)。** 从成绩单、投票站和合唱团理解方法，再用真实输出核对统计假设与常见误区。
 

@@ -1,0 +1,4 @@
+resource,version,release,url,bytes,sha256
+org.Hs.eg.db,3.18.0,3.18,https://bioconductor.org/packages/3.18/data/annotation/src/contrib/org.Hs.eg.db_3.18.0.tar.gz,97922403,41dc753ed5f4d31dcf0d645ef32b6339b1b70cc48b7c4c4673767643b129c5ca
+SomaScan.db,0.99.7,3.18,https://bioconductor.org/packages/3.18/data/annotation/src/contrib/SomaScan.db_0.99.7.tar.gz,1926511,399d5f5f24154bb8a064daf84c125e74b6ebdafc55e110c208b4cd9ae0055b04
+SomaScan.db,0.99.10,3.22,https://bioconductor.org/packages/3.22/data/annotation/src/contrib/SomaScan.db_0.99.10.tar.gz,2215652,771cfabf91b1da7914233ca591f47f5bcf541aca22350c1777775848767664e2

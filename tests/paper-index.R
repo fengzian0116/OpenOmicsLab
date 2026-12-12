@@ -45,10 +45,26 @@ local({
   bad <- compare_to_paper(raw,ref)
   stopifnot(ok$matched==1L,ok$allele_diff==0L,bad$allele_diff==1L,
             inherits(try(compare_to_paper(rbind(raw,raw),ref),silent=TRUE),"try-error"))
+  # Tied scores, malformed arrays, zero differences, and absent denominators.
+  # 并列分数、损坏的数组、零差及缺失分母都要显式处理。
+  source("01-bulk/papers/li-validation.R",local=TRUE,encoding="UTF-8")
+  score <- li_measures(0:1,0:1,c(.5,.5))
+  stopifnot(score["auc"]==.5,score["lower"]==0,score["upper"]==1,
+            inherits(try(li_measures(0:1,1,.8),silent=TRUE),"try-error"),
+            inherits(try(li_measures(c(1,1),0:1,c(.7,.8)),silent=TRUE),"try-error"))
+  source("01-bulk/papers/barente-models.R",local=TRUE,encoding="UTF-8")
+  toy <- data.frame(traits=c("A","B"),prediction_accuracy=c(.5,.8))
+  baseline <- transform(toy[1,],cohort="UKB.test",cutoff=-1)
+  ratio <- bar_relative(toy,baseline)
+  stopifnot(identical(ratio$relative,c(1,NA_real_)),bar_pratt(c(0,0))==1,
+            bar_pratt(c(0,1,1,2))==.25,bar_pratt(c(-1,1))==1,
+            inherits(try(bar_relative(toy,rbind(baseline,baseline)),silent=TRUE),"try-error"))
   stopifnot(inherits(try(paper(9,1),silent=TRUE),"try-error"),
             inherits(try(paper(1,4),silent=TRUE),"try-error"),
             inherits(try(paper(4,1,figures=TRUE,genome="chr22"),silent=TRUE),"try-error"),
             inherits(try(paper(4,2,genome="all"),silent=TRUE),"try-error"),
+            inherits(try(paper(1,2,academic_atlas=TRUE),silent=TRUE),"try-error"),
+            inherits(try(paper(1,3,refit=TRUE,figures=TRUE),silent=TRUE),"try-error"),
             inherits(try(paper(1,1,geo=TRUE),silent=TRUE),"try-error"))
   message("PASS: 12 distinct entries, 3 per chapter, bilingual links, invalid inputs rejected.")
 })

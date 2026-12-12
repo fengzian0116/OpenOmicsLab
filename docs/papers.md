@@ -6,12 +6,14 @@
 
 ## 在 R 中运行一篇
 
-在仓库根目录打开 R。每篇先读表格中的「教学页」，核对来源的使用条件。`install = TRUE` 只为这次练习安装缺少的 CRAN 包。第一次运行还会联网下载原始来源的文件。脚本按 SHA-256 校验缓存。原作者的代码和图表不随仓库分发。
+在仓库根目录打开 R。每篇先读表格中的「教学页」，核对来源的使用条件。`install = TRUE` 只安装选中练习缺少的包。Lou 重拟合同时使用 Bioconductor 和 CRAN。第一次运行还会联网下载原始来源的文件。脚本按 SHA-256 校验缓存。原作者的代码和图表不随仓库分发。
 
 ```r
 source("papers.R", encoding = "UTF-8")
 paper()                              # 列出 12 篇，不下载
 paper(1, 3, install = TRUE)          # 第一章第三篇
+# paper(1, 2, figures=TRUE, install=TRUE)
+# paper(1, 3, refit=TRUE, install=TRUE)
 # paper(3, 1, geo = TRUE, install = TRUE)  # 可选，另下约 92.4 MB
 # paper(4, 2, figures=TRUE, install=TRUE)
 # paper(4, 1, genome="chr22", install=TRUE)
@@ -23,9 +25,9 @@ paper(1, 3, install = TRUE)          # 第一章第三篇
 
 | 编号与教学页 | 首次在线 | 原论文 | 起点 → 可以核对的结果 |
 |---|---|---|---|
-| [01-1 全血网络](../01-bulk/papers/README.md) | 10-12 | [Li 等](https://doi.org/10.1038/s41467-026-78440-w) | 疾病特征与模块表 → 4,266 个去重特征和 21 个 WGCNA 模块 |
-| [01-2 跨平台蛋白](../01-bulk/papers/README.md) | 10-08 | [Barente 等](https://doi.org/10.1038/s41467-026-78443-7) | 14 项比较 → 3,311 对探针的汇总和阈值敏感性。两项次要数量与正文不同 |
-| [01-3 三种组学](../01-bulk/papers/README.md) | 10-09 | [Lou 等](https://doi.org/10.1038/s41467-026-78387-y) | 特征级 P 值 → 重算 BH 后筛出 61 个代谢物、134 个 RNA 特征和 0 个蛋白 |
+| [01-1 全血网络](../01-bulk/papers/li.md) | 10-12 | [Li 等](https://doi.org/10.1038/s41467-026-78440-w) | 97 组差异结果与 28 个验证面板，保留两项 AUC 差异 |
+| [01-2 跨平台蛋白](../01-bulk/papers/barente.md) | 10-08 | [Barente 等](https://doi.org/10.1038/s41467-026-78443-7) | 17 份附表与版本固定的注释 → 重做 4,438 个 GO 检验，核对 357 组非零系数数量 |
+| [01-3 三种组学](../01-bulk/papers/lou.md) | 10-09 | [Lou 等](https://doi.org/10.1038/s41467-026-78387-y) | 真实矩阵 → 重做 DESeq2、一致性聚类与五个种子的固定面板验证 |
 | [02-1 图谱完整性](../02-single-cell/papers/README.md) | 10-08 | [Miihkinen 等](https://doi.org/10.1038/s41467-026-78221-5) | 重抽样记录 → 图 3G 的稳定性中位数与样本覆盖 |
 | [02-2 分类性能](../02-single-cell/papers/README.md) | 11-09 | [Madduri 等](https://doi.org/10.1038/s41467-026-77651-5) | ROC 坐标 → 图 2a 的 120 个 AUC 与分组结果 |
 | [02-3 细胞注释](../02-single-cell/papers/README.md) | 11-12 | [Kim 等](https://doi.org/10.1038/s41592-026-03295-4) | 13 份图谱、4 种方法 → 准确率与 ARI 的均值、标准误和配对比较 |
