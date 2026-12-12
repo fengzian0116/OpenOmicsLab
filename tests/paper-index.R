@@ -59,6 +59,14 @@ local({
   stopifnot(identical(ratio$relative,c(1,NA_real_)),bar_pratt(c(0,0))==1,
             bar_pratt(c(0,1,1,2))==.25,bar_pratt(c(-1,1))==1,
             inherits(try(bar_relative(toy,rbind(baseline,baseline)),silent=TRUE),"try-error"))
+  # A singleton is a cluster observed in one sample. Test a zero doubleton denominator.
+  # 仅一个样本检出该簇，才算一次。单独检查没有双次检出的情况。
+  source("02-single-cell/papers/atlas-richness.R",local=TRUE,encoding="UTF-8")
+  richness <- atlas_richness(rbind(c(0,1,1,2),c(1,1,3,4),c(0,0,0,0)))
+  stopifnot(all(richness$observed==c(3,4,0)),all(richness$chao==c(5,4,0)),
+            all(richness$corrected==c(3.5,5,0)),all(richness$fallback==c(FALSE,TRUE,TRUE)),
+            inherits(try(atlas_richness(matrix(c(1,.5))),silent=TRUE),"try-error"),
+            inherits(try(atlas_richness(matrix(c(-1,1))),silent=TRUE),"try-error"))
   stopifnot(inherits(try(paper(9,1),silent=TRUE),"try-error"),
             inherits(try(paper(1,4),silent=TRUE),"try-error"),
             inherits(try(paper(4,1,figures=TRUE,genome="chr22"),silent=TRUE),"try-error"),

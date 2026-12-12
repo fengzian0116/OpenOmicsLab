@@ -38,3 +38,6 @@ id,attachment,url,bytes,sha256
 04-2,5,https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-79465-x/MediaObjects/41467_2026_79465_MOESM5_ESM.xlsx,12590,4d32415a0feafb18d4a15e41933ee8162432c00732cf93c6b4b2e04a604e850a
 04-3,4,https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-79691-3/MediaObjects/41467_2026_79691_MOESM4_ESM.xlsx,7987394,772ee9e9e04d1a3f0895a7589f603d7bd300256177960c5a8efe2d48788686b5
 04-3,6,https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-79691-3/MediaObjects/41467_2026_79691_MOESM6_ESM.xlsx,27256,206dbb16144345efd781689952267be676944531eb917b431ba63590e495e556
+02-1,1,https://ndownloader.figshare.com/files/40066912,67424341,d6cb3d217303ecc8caddbf6e99e1debe40179bef679b456e7b26ef23356a94c9
+02-1,2,https://pmc-oa-opendata.s3.amazonaws.com/PMC13736995.1/PMC13736995.1.pdf,3232811,a1e30f0a018cab953be42f44ac7675e70ee95a2106a9c713751da11018920c37
+02-1,3,https://raw.githubusercontent.com/mitroe/AtlasCompleteness/4ed49afbd63b1fe4874acd4f0d56cbce816edb9c/code/stability_long.parquet,5775079,c9e8ede1423e05bbd26d1fd3fb0d8611379a623c321a31257ec987f4957cf7d7

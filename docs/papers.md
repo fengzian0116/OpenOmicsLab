@@ -14,6 +14,7 @@ paper()                              # 列出 12 篇，不下载
 paper(1, 3, install = TRUE)          # 第一章第三篇
 # paper(1, 2, figures=TRUE, install=TRUE)
 # paper(1, 3, refit=TRUE, install=TRUE)
+# paper(2, 1, figures=TRUE, install=TRUE)
 # paper(3, 1, geo = TRUE, install = TRUE)  # 可选，另下约 92.4 MB
 # paper(4, 2, figures=TRUE, install=TRUE)
 # paper(4, 1, genome="chr22", install=TRUE)
@@ -28,7 +29,7 @@ paper(1, 3, install = TRUE)          # 第一章第三篇
 | [01-1 全血网络](../01-bulk/papers/li.md) | 10-12 | [Li 等](https://doi.org/10.1038/s41467-026-78440-w) | 97 组差异结果与 28 个验证面板，保留两项 AUC 差异 |
 | [01-2 跨平台蛋白](../01-bulk/papers/barente.md) | 10-08 | [Barente 等](https://doi.org/10.1038/s41467-026-78443-7) | 17 份附表与版本固定的注释 → 重做 4,438 个 GO 检验，核对 357 组非零系数数量 |
 | [01-3 三种组学](../01-bulk/papers/lou.md) | 10-09 | [Lou 等](https://doi.org/10.1038/s41467-026-78387-y) | 真实矩阵 → 重做 DESeq2、一致性聚类与五个种子的固定面板验证 |
-| [02-1 图谱完整性](../02-single-cell/papers/README.md) | 10-08 | [Miihkinen 等](https://doi.org/10.1038/s41467-026-78221-5) | 重抽样记录 → 图 3G 的稳定性中位数与样本覆盖 |
+| [02-1 图谱完整性](../02-single-cell/papers/miihkinen.md) | 10-08 | [Miihkinen 等](https://doi.org/10.1038/s41467-026-78221-5) | 图 1–3 → 20 个器官、独立模拟、130,918 种样本组合与 3,629 次簇匹配 |
 | [02-2 分类性能](../02-single-cell/papers/README.md) | 11-09 | [Madduri 等](https://doi.org/10.1038/s41467-026-77651-5) | ROC 坐标 → 图 2a 的 120 个 AUC 与分组结果 |
 | [02-3 细胞注释](../02-single-cell/papers/README.md) | 11-12 | [Kim 等](https://doi.org/10.1038/s41592-026-03295-4) | 13 份图谱、4 种方法 → 准确率与 ARI 的均值、标准误和配对比较 |
 | [03-1 骨组织空间结构](../03-spatial/papers/lin.md) | 10-02 | [Lin 等](https://doi.org/10.1038/s41467-026-77518-9) | 15 张表与 5 张切片的 10x 矩阵 → 29,290 个点位的质控核验、空间图与构成敏感性 |

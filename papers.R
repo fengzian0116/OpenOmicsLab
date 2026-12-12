@@ -51,6 +51,7 @@ paper <- function(chapter = NULL, case = NULL, geo = FALSE, install = FALSE,
     message("EndoRISE use restrictions / 仅用于符合条款的内异症研究。See 03-spatial/papers/haney.md")
   deps <- strsplit(row$packages," ",fixed=TRUE)[[1]]
   if (figures && row$id=="01-2") deps <- c(deps,"DBI","RSQLite","mixtools")
+  if (figures && row$id=="02-1") deps <- c(deps,"data.table","clue","pdftools","fossil","Matrix","MASS")
   if (geo) deps <- c(deps,"Matrix","hdf5r","data.table")
   if (!is.null(genome)) deps <- c(deps,"data.table","R.utils")
   bioc <- character()

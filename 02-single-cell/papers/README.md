@@ -32,6 +32,8 @@ Rscript --vanilla 02-single-cell/papers/case1.R
 
 ## 案例 1 · 抽样深度与聚类稳定性
 
+[图 1–3 进阶实操](miihkinen.md) · 比较元数据版本、模拟丰富度、枚举样本组合并重算最优匹配。下方是图 3G 的入门练习。
+
 Miihkinen M, Chu Y, Vakkilainen S et al. [Estimating the completeness of large-scale single-cell sequencing projects](https://doi.org/10.1038/s41467-026-78221-5). *Nature Communications* 17, 11444. 2026-10-08. [GitHub](https://github.com/mitroe/AtlasCompleteness) · [Zenodo](https://doi.org/10.5281/zenodo.21889282) · [Parquet](https://raw.githubusercontent.com/mitroe/AtlasCompleteness/4ed49afbd63b1fe4874acd4f0d56cbce816edb9c/code/stability_long.parquet) · [R](case1.R)
 
 **直觉。** 一本通讯录里随机抽掉一些人，再用余下的人重建朋友圈。一个团队还能和原先的成员聚在一起，说明它对这次抽样比较稳定。小团队若整个消失，就无法只靠已匹配的团队判断覆盖度。

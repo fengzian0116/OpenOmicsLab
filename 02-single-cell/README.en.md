@@ -6,6 +6,8 @@ New to single-cell analysis? Start with the [method guide](method-guide.en.md) f
 
 [Three Q4 2026 paper exercises](papers/README.en.md) · Recalculate cluster stability, ROC areas and cell annotation scores from public data.
 
+[Atlas completeness](papers/miihkinen.en.md) · Why can high agreement coexist with missing rare clusters?
+
 [Advanced experiment · 1,200 cells from 8 or 40 donors?](advanced.en.md) Use base R to explore false positives from pseudoreplication.
 
 Already have one 10X library per donor? Go to [your own data, from import to differential expression](CUSTOM.en.md). The simulated lesson below requires no external files.

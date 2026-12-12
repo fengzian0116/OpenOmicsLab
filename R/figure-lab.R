@@ -2,13 +2,14 @@
 # 只读取论文公开的数据文件，不执行附件中的代码。
 figure_lab <- function(id, attachments, section="figures") {
   stopifnot(section %in% c("figures","refit","atlas"))
-  deps <- c("digest","readxl")
+  deps <- if(id=="02-1") "digest" else c("digest","readxl")
   if(!all(vapply(deps,requireNamespace,logical(1),quietly=TRUE)))
     stop('In R / 请在 R 中运行 install.packages(c("digest","readxl"))')
   ref <- read.csv("docs/figure-inputs.csv",stringsAsFactors=FALSE)
   entry <- ref[ref$id==id & ref$attachment %in% attachments,]
   stopifnot(setequal(entry$attachment,attachments),nrow(entry)==length(attachments),
-            all(grepl("^https://(pmc-oa-opendata[.]s3[.]amazonaws[.]com|static-content[.]springer[.]com)/",
+            all(grepl(paste0("^https://(pmc-oa-opendata[.]s3[.]amazonaws[.]com|static-content[.]springer[.]com|",
+                             "ndownloader[.]figshare[.]com/files|raw[.]githubusercontent[.]com/mitroe/AtlasCompleteness)/"),
                       entry$url)),all(grepl("^[0-9a-f]{64}$",entry$sha256)))
   index <- read.csv("docs/papers.csv",stringsAsFactors=FALSE)
   entry$doi <- index$doi[match(entry$id,index$id)]
@@ -25,7 +26,8 @@ figure_lab <- function(id, attachments, section="figures") {
     e <- entry[i,]
     valid <- function(p) file.exists(p) && file.size(p)==e$bytes &&
       identical(digest::digest(file=p,algo="sha256"),e$sha256)
-    dest <- file.path(cache,basename(e$url))
+    filename <- if(id=="02-1" && e$attachment==1) "Tabula_Sapiens_metadata.csv" else basename(e$url)
+    dest <- file.path(cache,filename)
     # Reuse a verified download from an earlier quick run. 同一哈希的入门课文件可复用。
     old <- c(file.path(base,paste0("case",number,".xlsx")),
              file.path(base,paste0("case",number),basename(e$url)),

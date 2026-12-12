@@ -32,6 +32,8 @@ Open `results/02-papers/case1/`, `case2/` or `case3/`. `source.txt` records URL 
 
 ## Case 1 · Sampling depth and cluster stability
 
+[Extended lab for Figures 1–3](miihkinen.en.md) · Compare metadata versions, simulate richness, enumerate sample subsets and solve cluster assignments. The short exercise below covers Figure 3G.
+
 Miihkinen M, Chu Y, Vakkilainen S et al. [Estimating the completeness of large-scale single-cell sequencing projects](https://doi.org/10.1038/s41467-026-78221-5). *Nature Communications* 17, 11444. 2026-10-08. [GitHub](https://github.com/mitroe/AtlasCompleteness) · [Zenodo](https://doi.org/10.5281/zenodo.21889282) · [Parquet](https://raw.githubusercontent.com/mitroe/AtlasCompleteness/4ed49afbd63b1fe4874acd4f0d56cbce816edb9c/code/stability_long.parquet) · [R](case1.R)
 
 **Intuition.** Randomly remove people from a directory and rebuild their friendship groups. A group whose members still cluster together is stable under that subsampling. Entirely lost small groups are missing from any assessment restricted to matched groups.
