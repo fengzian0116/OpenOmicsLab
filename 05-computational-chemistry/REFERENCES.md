@@ -43,6 +43,24 @@ The remaining pinned packages are grouped by distribution metadata and license f
 - Apache-2.0 OR BSD-2-Clause — packaging.
 - Apache-2.0 — tzdata. Time-zone data has its own notices.
 
-本章文字、代码、手写分子表和由脚本生成的六幅示例图适用[仓库 MIT 许可](../LICENSE)。仅链接第三方资料。未收录论文插图、第三方教程、研究数据或软件包。使用或再分发依赖时请另查其条款。
+本章文字、代码、自编练习表和由脚本生成的十幅示例图适用[仓库 MIT 许可](../LICENSE)。仅链接第三方资料。未收录论文插图、第三方教程、研究数据或软件包。使用或再分发依赖时请另查其条款。
 
-The chapter text, scripts, hand-written table and six plots generated here follow the [repository MIT license](../LICENSE). External materials are linked only. No paper figures, third-party tutorials, research datasets or software distributions are included. Third-party terms remain separate.
+The chapter text, scripts, original exercise tables and ten plots generated here follow the [repository MIT license](../LICENSE). External materials are linked only. No paper figures, third-party tutorials, research datasets or software distributions are included. Third-party terms remain separate.
+
+## 三篇应用论文与复核材料 · Three applied studies and their data
+
+[中文任务单](docs/manuscript.md) · [English assignments](docs/manuscript.en.md) · [Word editions](docs/README.md) · [Workbook URLs and SHA-256](scripts/application_inputs.py) · [Topology checks](scripts/check_labels.py)
+
+三篇论文均发表于 2026 年。按 2026 年 6 月发布、基于 2025 JIF 的[分区表第 655 页](https://uefiscdi.gov.ro/resource-832709-JCR-2025.iunie-2026.site.pdf#page=655)，Nature Communications 属于 Multidisciplinary Sciences，SCIE，JIF Q1。分区是特定年度和学科的期刊信息。
+
+All three papers appeared in 2026. [Page 655 of the June 2026 release](https://uefiscdi.gov.ro/resource-832709-JCR-2025.iunie-2026.site.pdf#page=655) lists Nature Communications as SCIE, JIF Q1 in Multidisciplinary Sciences for the 2025 JIF. The quartile describes a journal in a category and year.
+
+| 论文 / Paper | 对照位置 / Evidence | 教材与工具 / Lessons and tools |
+|---|---|---|
+| Yim et al. [Discovery of a KLHL41 Ligand for Muscle Specific Protein Degradation](https://doi.org/10.1038/s41467-026-73252-4) | 图 1、图 2，候选与验证 / Figures 1–2, shortlist and target engagement | [中文](docs/application-screening.md) · [English](docs/application-screening.en.md) · [CETSA](https://pubmed.ncbi.nlm.nih.gov/23828940/) · [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html) |
+| Méndez-Reséndiz et al. [Molecular mechanism of menthol-induced TRPV5 channel inhibition](https://doi.org/10.1038/s41467-026-70759-8) | 图 4d、补图 S9e，结构与时间序列 / Figure 4d and Figure S9e, structure and time series | [中文](docs/application-docking-md.md) · [English](docs/application-docking-md.en.md) · [Zenodo](https://zenodo.org/records/18472580) · [IT9](https://www.rcsb.org/ligand/IT9) · [CID 16666](https://pubchem.ncbi.nlm.nih.gov/compound/16666) · [GROMACS](https://manual.gromacs.org/2024.3/onlinehelp/gmx-rms.html) |
+| Xu et al. [Fluorescence mapping of atropisomer populations enabled by through-space conjugation](https://doi.org/10.1038/s41467-026-69109-5) | 补图 38 与图 4d，互变与光谱 / Supplementary Figure 38 and Figure 4d, exchange and spectra | [中文](docs/application-quantum.md) · [English](docs/application-quantum.en.md) · [Transition state theory](https://goldbook.iupac.org/terms/view/T06470) · [PySCF DFT](https://pyscf.org/user/dft.html) · [Shermo](https://www.sciencedirect.com/science/article/pii/S2210271X21001080) |
+
+三篇原文均标注 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。本仓库只提供来源链接、原创课程、练习数据和代码。下载补充材料或归档文件前请查看各自的署名、使用与再发布条款。
+
+Each article carries a [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) notice. The chapter links to the sources and supplies original instruction, exercises and code. Check individual terms for attribution, use and redistribution of supplementary and archived materials.
