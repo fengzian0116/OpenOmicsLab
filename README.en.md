@@ -4,6 +4,10 @@
 
 Start with a table, even if you have never used R. Run a simulation, check the plot and replace the inputs. Each chapter includes runnable scripts, step-by-step explanations, bilingual comments, parameter exercises and examples of mistakes to catch.
 
+**Chapters 1–4** · [Choose a lab](docs/guide.en.md) · [Paired analysis of eight real samples](01-bulk/paired-study.en.md) · [Research and submission worksheet](docs/protocol.en.md) · [26 GitHub sources](docs/sources.en.md)
+
+**Recalculate a published result** · [12 Q4 2026 papers](docs/papers.en.md) · [Run one exercise](papers.R) · [Validation and unresolved differences](docs/validation.en.md)
+
 ## Make your first plot
 
 1. Install [R](https://cran.r-project.org/) and extract the project. Open `OpenOmicsLab.Rproj` in RStudio. In plain R, choose the directory containing `start.R` as your working directory.
@@ -24,7 +28,7 @@ Compare [the example plot](docs/first-result.png) with `results/start/effects.pn
 | Counts with coordinates or classic Visium output | [03 · Spatial RNA](03-spatial/README.en.md) | Barcode matching, tissue masks, domains, neighborhood graphs, Moran’s I and reference mixtures |
 | GWAS or QTL summaries and LD | [04 · Post-GWAS](04-post-gwas/README.en.md) | Allele alignment, MR, two meanings of PWMR, Genomic SEM, SuSiE and colocalization |
 | A region to investigate further | [04 extension · External tools](04-post-gwas/external/README.en.md) | Which questions SMR / HEIDI, FUSION, FOCUS and FINEMAP can answer |
-| A second computer for computational chemistry | [05 · Detailed AI handoff](handoff/05-prompt.en.md) | Molecular dynamics, virtual screening fundamentals and quantum chemistry. The handoff is ready. Lessons are pending |
+| Separately maintained computational chemistry environment | [05 · Existing computational chemistry tutorials](05-computational-chemistry/README.en.md) | Maintained on another machine. See the [handoff](handoff/05-prompt.en.md) |
 
 ## Install and run one chapter
 

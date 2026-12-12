@@ -1,6 +1,14 @@
 # 01 · From counts to candidate features
 [中文](README.md) · [Home](../README.en.md) · [Runner](run.R)
 
+**Research cases · [Targeted reproductions from three Q4 2026 papers](papers/README.en.md)** Check blood RNA modules, cross-platform protein correlations and multiple testing in three assays. The lab preserves two secondary discrepancies in the second paper.
+
+**New to omics? Start with the [method guide](method-guide.en.md).** Use report cards, polling stations and a choir to understand the ideas, then check assumptions and common pitfalls against actual outputs.
+
+**Public data · [How many independent observations are in eight columns?](paired-study.en.md)** Compare paired and unpaired fits, omit each donor in turn and explain why two tests return different P values.
+
+**Advanced lab · [How can cross-validation score 87% with no signal?](advanced.en.md)** Run a negative control, then validate a locked model on two independent simulated cohorts. Explore leakage, instrument shifts and uncertainty using only base R. The lab runs independently.
+
 Start with three questions. **Which features differ between groups? Which sets shift together? Which features predict group membership in held-out samples?** You may get three different lists. This lesson simulates 64 independent samples with known signals so you can find out why.
 
 ## First run

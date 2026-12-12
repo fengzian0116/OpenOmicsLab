@@ -2,6 +2,12 @@
 
 [中文](README.md) · [Home](../README.en.md) · [SMR, HEIDI, FINEMAP, FUSION and FOCUS](external/README.en.md)
 
+**[Reanalyze three Q4 2026 papers](papers/README.en.md)**. Download public supplements to check TWAS and colocalization overlap, developmental MR intervals and SMR with HEIDI filtering.
+
+**New to statistical genetics?** Start with the [method guide from analogies to equations](method-guide.en.md) and learn which questions each method can answer.
+
+**[Advanced lab · Why can the same genetic evidence fit two causal stories?](advanced.en.md)** Compare five simulated mechanisms with one command and check interval coverage over 10,000 repetitions.
+
 Start with the question you want to answer. In this chapter you will change an allele, a covariance or a prior and watch the inference change. All samples, traits, variants and signals are synthetic. They provide no evidence about a real population.
 
 | Question | Start here | First output to open |

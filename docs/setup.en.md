@@ -29,7 +29,7 @@ lab("run", 1)
 
 ## Check the entire project
 
-Run these commands in a terminal. The first uses only base R to check syntax, R example blocks, local file links, the first plot and simulated locus. Hosted checks also run just the first command. The third needs internet access and can be skipped once dependencies are installed. The fourth launches four separate R sessions with chapter tests. `gallery.R` then reads their outputs and writes `results/gallery.png`.
+Run these commands in a terminal. The first uses only base R to check syntax, R example blocks, local file links, the first plot and simulated locus. GitHub Actions also runs the advanced base R exercises for Chapters 1 to 3. The third needs internet access and can be skipped once dependencies are installed. The fourth launches four separate R sessions with chapter tests. `gallery.R` then reads their outputs and writes `results/gallery.png`.
 
 ```sh
 Rscript --vanilla tests/smoke.R

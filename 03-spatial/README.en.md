@@ -2,6 +2,10 @@
 
 [中文](README.md) · [Home](../README.en.md) · [Previous, single-cell](../02-single-cell/README.en.md)
 
+[Methods through a city map](method-guide.en.md) · [Three paper replications](papers/README.en.md)
+
+[Advanced experiment · How do we compare two groups across 24 sections?](advanced.en.md) Compare graphs and run an exact donor permutation test in base R.
+
 **Do nearby spots have similar expression? Which sources may contribute to one spot?** Combine counts, coordinates and reference profiles on an artificial section. A spot is a spatial sampling unit that may capture multiple cells. This chapter describes one section. Population differences between groups require independent replication.
 
 ## Run and check

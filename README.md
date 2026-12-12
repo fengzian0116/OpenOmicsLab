@@ -4,6 +4,10 @@
 
 第一次打开 R，也能从一张表开始。先跑模拟数据，核对图表，再换成自己的输入。每章有完整脚本、逐步讲解、双语注释、参数练习和错误示范。
 
+**前四章学习路线**　[按手头数据选练习](docs/guide.md) · [8 个真实样本的配对分析](01-bulk/paired-study.md) · [研究方案与投稿核查表](docs/protocol.md) · [26 个 GitHub 来源](docs/sources.md)
+
+**读论文，自己算一次**　[2026 年第四季度 12 篇论文](docs/papers.md) · [一条命令运行指定案例](papers.R) · [验证范围与未解决的差异](docs/validation.md)
+
 ## 先出一张图
 
 1. 安装 [R](https://cran.r-project.org/) 并解压项目。用 RStudio 双击打开 `OpenOmicsLab.Rproj`。只有 R 的话，把工作目录切换到含 `start.R` 的文件夹。
@@ -24,7 +28,7 @@ source("start.R", encoding = "UTF-8")
 | 带空间坐标的矩阵或经典 Visium 输出 | [03 · 空间转录组](03-spatial/README.md) | 条形码对齐、组织掩膜、空间域、邻接图、Moran’s I 及参考谱混合比例 |
 | GWAS、QTL 汇总数据或 LD 矩阵 | [04 · Post-GWAS](04-post-gwas/README.md) | 等位基因对齐、MR、两种 PWMR、Genomic SEM、SuSiE 和共定位 |
 | 进一步分析关联区域 | [04 扩展 · 外部工具](04-post-gwas/external/README.md) | SMR / HEIDI、FUSION、FOCUS 与 FINEMAP 各自回答什么问题 |
-| 另一台装有计算化学环境的电脑 | [05 · 交给 AI 的详细提示词](handoff/05-prompt.zh-CN.md) | 分子动力学、虚拟筛选基础、量子化学。当前交付为协作任务说明，教程待提交 |
+| 独立维护的计算化学环境 | [05 · 已有计算化学教程](05-computational-chemistry/README.md) | 由另一台电脑维护，另见[协作说明](handoff/05-prompt.zh-CN.md) |
 
 ## 按章安装与运行
 

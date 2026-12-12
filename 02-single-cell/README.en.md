@@ -2,6 +2,12 @@
 
 [中文](README.md) · [Home](../README.en.md) · [Next, spatial transcriptomics](../03-spatial/README.en.md)
 
+New to single-cell analysis? Start with the [method guide](method-guide.en.md) for everyday analogies, calculations and interpretation pitfalls.
+
+[Three Q4 2026 paper exercises](papers/README.en.md) · Recalculate cluster stability, ROC areas and cell annotation scores from public data.
+
+[Advanced experiment · 1,200 cells from 8 or 40 donors?](advanced.en.md) Use base R to explore false positives from pseudoreplication.
+
 Already have one 10X library per donor? Go to [your own data, from import to differential expression](CUSTOM.en.md). The simulated lesson below requires no external files.
 
 **Within one cell class, which genes differ between groups of donors?** First assess, group and annotate individual cells. Then aggregate each donor’s cells of the same class for comparison. Start with a genes × cells count matrix. A UMI is a tag used to distinguish individual molecules. FASTQ inputs require upstream quantification matched to the platform, chemistry, species and reference genome.

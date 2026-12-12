@@ -15,3 +15,10 @@ jobs:
           r-version: '4.4.1'
       - name: Check local links, syntax and base R examples
         run: Rscript --vanilla tests/smoke.R
+      - name: Validate the bilingual paper index without fetching data
+        run: Rscript --vanilla tests/paper-index.R
+      - name: Run the three advanced simulations that need only base R
+        run: |
+          Rscript --vanilla lab.R advanced 1
+          Rscript --vanilla lab.R advanced 2
+          Rscript --vanilla lab.R advanced 3

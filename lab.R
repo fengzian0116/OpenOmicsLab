@@ -6,8 +6,8 @@ lab <- function(action = "check", module = "all", optional = FALSE) {
   module <- as.character(module)
   if (length(module) != 1L || !module %in% c("all", "1", "2", "3", "4"))
     stop("Module must be 1, 2, 3, 4 or all.")
-  if (length(action) != 1L || !action %in% c("check", "install", "run"))
-    stop("Use check, install or run.")
+  if (length(action) != 1L || !action %in% c("check", "install", "run", "advanced"))
+    stop("Use check, install, run or advanced.")
   if (!identical(module, "all")) chapters <- chapters[as.integer(module)]
   if (!all(file.exists(file.path(chapters, "packages.csv"))))
     stop("Open the OpenOmicsLab folder first, then check getwd().")
@@ -30,6 +30,9 @@ lab <- function(action = "check", module = "all", optional = FALSE) {
   deps <- do.call(rbind, manifests)
   if (!optional) deps <- deps[deps$required, ]
   deps <- unique(deps[c("package", "source")])
+  # Labs 1-3 use base R alone. Lab 4 needs coloc.
+  # 前三个进阶实验只用基础 R，第四个还需要 coloc。
+  if (action == "advanced") deps <- deps[deps$package == "coloc", , drop = FALSE]
   stopifnot(!anyDuplicated(deps$package))
   # Check without attaching large packages. / 只读包元数据，避免加载全部依赖。
   inventory <- function() {
@@ -76,6 +79,8 @@ lab <- function(action = "check", module = "all", optional = FALSE) {
     status <- inventory()
     missing <- status[is.na(status$installed), ]
   }
+  if (nrow(missing) && action == "advanced")
+    stop("Install coloc first in R: install.packages('coloc')")
   if (nrow(missing)) stop("Missing: ", paste(missing$package, collapse = ", "),
                           ". Try lab(\"install\", \"", module, "\") and check install logs.")
   if (action == "install") {
@@ -86,20 +91,22 @@ lab <- function(action = "check", module = "all", optional = FALSE) {
   # 每章单独启动 R。任何一章出错，立即退出。
   Sys.setenv(R_LIBS = paste(.libPaths(), collapse = .Platform$path.sep))
   exe <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
+  lesson <- if (action == "advanced") "advanced.R" else "run.R"
+  output_root <- if (action == "advanced") "results/advanced" else "results"
   for (chapter in chapters) {
     message("\n--- ", chapter, " ---")
     t0 <- proc.time()[3]
-    code <- system2(exe, c("--vanilla", shQuote(file.path(chapter, "run.R"))))
-    session <- file.path("results", chapter, "session.txt")
+    code <- system2(exe, c("--vanilla", shQuote(file.path(chapter, lesson))))
+    session <- file.path(output_root, chapter, "session.txt")
     if (code != 0L || !file.exists(session)) stop("Failed: ", chapter, " (", code, ")")
-    message(sprintf("OK  %.1f s  -> results/%s", proc.time()[3] - t0, chapter))
+    message(sprintf("OK  %.1f s  -> %s/%s", proc.time()[3] - t0, output_root, chapter))
   }
   invisible(status)
 }
 if (sys.nframe() == 0L) {
   args <- commandArgs(trailingOnly = TRUE)
   if (length(args) > 3L || (length(args) == 3L && args[3] != "--optional"))
-    stop("Usage: Rscript --vanilla lab.R check|install|run 1|2|3|4|all [--optional]")
+    stop("Usage: Rscript --vanilla lab.R check|install|run|advanced 1|2|3|4|all [--optional]")
   lab(if (length(args)) args[1] else "check",
       if (length(args) >= 2L) args[2] else "all", length(args) == 3L)
 }
