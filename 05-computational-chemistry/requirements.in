@@ -1,0 +1,6 @@
+# Python 3.11, x86-64 CPU
+matplotlib==3.11.2
+numpy==2.3.5
+openmm==8.6.1
+pyscf==2.15.1
+rdkit==2026.9.3
