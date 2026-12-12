@@ -2,6 +2,10 @@
 
 [中文](README.md) · [Measurements and tolerances](docs/validation.md) · [References and licenses](REFERENCES.md)
 
+**New to the command line?** Start with [a paper exercise](docs/first.en.md), then set up the environment below. Use [the environment check and first plot](docs/first.en.md) to verify the setup. All three labs share it.
+
+**Finished the three labs?** The [advanced labs](docs/advanced.en.md) compare five starting states, four fingerprint settings and two basis sets. The [capstone](docs/capstone.en.md) asks you to deliver a short report another reader can verify from CSV files.
+
 Two simulations produce almost identical temperature curves, yet their largest energy deviations differ by a factor of about 16. Could you pick a time step from temperature alone?
 
 In a project with several stages of computation, we mapped each figure back to its data table, plotting script and software versions. That made it possible to trace a point on a graph to a number, change one condition and see whether the conclusion held. These three independent labs let you try that approach on a CPU. Start with any one.

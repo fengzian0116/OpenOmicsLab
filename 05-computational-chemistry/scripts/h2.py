@@ -7,12 +7,12 @@ from pyscf import gto, lib, scf
 EH_TO_KJ_MOL = 4.3597447222060e-18 * 6.02214076e23 / 1000
 
 
-def point(distance, basis, unit):
+def point(distance, basis, unit, max_cycle=50):
     mol = gto.M(atom=[("H", (0, 0, 0)), ("H", (0, 0, distance))],
                 unit=unit, charge=0, spin=0, basis=basis, verbose=0)
     mf = scf.RHF(mol)
     mf.conv_tol = 1e-10
-    mf.max_cycle = 50
+    mf.max_cycle = max_cycle
     total = float(mf.kernel())
     nuclear = float(mol.energy_nuc())
     return dict(r_A=distance, basis=basis, converged=bool(mf.converged),

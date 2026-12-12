@@ -1,5 +1,7 @@
 # 资料与许可 · Sources and licenses
 
+[12 个教学仓库与本章练习的对应关系 / 12 teaching repositories mapped to exercises](docs/teaching-sources.md)
+
 [中文教程](README.md) · [English guide](README.en.md) · [验证记录 / Validation](docs/validation.md)
 
 查阅日期 / Accessed 2026-12-13. 版本以[依赖锁](requirements.txt)和已安装发行包的元数据为准。在线手册可能随版本更新。
@@ -35,6 +37,6 @@ The remaining pinned packages are grouped by distribution metadata and license f
 - Apache-2.0 OR BSD-2-Clause — packaging.
 - Apache-2.0 — tzdata. Time-zone data has its own notices.
 
-本章文字、代码、手写分子表和由脚本生成的三幅示例图适用[仓库 MIT 许可](../LICENSE)。仅链接第三方资料。未收录论文插图、第三方教程、研究数据或软件包。使用或再分发依赖时请另查其条款。
+本章文字、代码、手写分子表和由脚本生成的六幅示例图适用[仓库 MIT 许可](../LICENSE)。仅链接第三方资料。未收录论文插图、第三方教程、研究数据或软件包。使用或再分发依赖时请另查其条款。
 
-The chapter text, scripts, hand-written table and three plots generated here follow the [repository MIT license](../LICENSE). External materials are linked only. No paper figures, third-party tutorials, research datasets or software distributions are included. Third-party terms remain separate.
+The chapter text, scripts, hand-written table and six plots generated here follow the [repository MIT license](../LICENSE). External materials are linked only. No paper figures, third-party tutorials, research datasets or software distributions are included. Third-party terms remain separate.
