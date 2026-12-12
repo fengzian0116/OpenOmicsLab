@@ -1,5 +1,7 @@
 # 资料与许可 · Sources and licenses
 
+[12 个教学仓库与本章练习的对应关系 / 12 teaching repositories mapped to exercises](docs/teaching-sources.md)
+
 [中文教程](README.md) · [English guide](README.en.md) · [验证记录 / Validation](docs/validation.md)
 
 查阅日期 / Accessed 2026-12-13. 版本以[依赖锁](requirements.txt)和已安装发行包的元数据为准。在线手册可能随版本更新。
