@@ -6,7 +6,7 @@
 
 **前四章学习路线**　[按手头数据选练习](docs/guide.md) · [8 个真实样本的配对分析](01-bulk/paired-study.md) · [研究方案与投稿核查表](docs/protocol.md) · [26 个 GitHub 来源](docs/sources.md)
 
-**读论文，自己算一次**　[2026 年第四季度 12 篇论文](docs/papers.md) · [一条命令运行指定案例](papers.R) · [验证范围与未解决的差异](docs/validation.md)
+**读论文，自己算一次**　[2026 年第四季度 12 篇论文](docs/papers.md) · [一条命令运行指定案例](papers.R) · [验证范围与未解决的差异](docs/validation.md) · [交接记录](HANDOFF.md)
 
 ## 先出一张图
 

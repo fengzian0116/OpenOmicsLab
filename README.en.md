@@ -6,7 +6,7 @@ Start with a table, even if you have never used R. Run a simulation, check the p
 
 **Chapters 1–4** · [Choose a lab](docs/guide.en.md) · [Paired analysis of eight real samples](01-bulk/paired-study.en.md) · [Research and submission worksheet](docs/protocol.en.md) · [26 GitHub sources](docs/sources.en.md)
 
-**Recalculate a published result** · [12 Q4 2026 papers](docs/papers.en.md) · [Run one exercise](papers.R) · [Validation and unresolved differences](docs/validation.en.md)
+**Recalculate a published result** · [12 Q4 2026 papers](docs/papers.en.md) · [Run one exercise](papers.R) · [Validation and unresolved differences](docs/validation.en.md) · [Handoff](HANDOFF.en.md)
 
 ## Make your first plot
 
