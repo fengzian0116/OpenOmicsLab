@@ -2,6 +2,8 @@
 
 [English](README.en.md) · [计算记录与容差](docs/validation.md) · [参考资料与许可](REFERENCES.md)
 
+**生物学专业，没学过统计学或量子化学？** 从[一个点究竟代表什么](docs/foundations.md)开始。拿纸笔算一次平均数、配对差和相似度，再选一课。学完可以直接读[章末的五篇 2026 年论文](docs/papers-2026.md)。
+
 **第一次接触命令行？** 先做[不用安装软件的读图题](docs/first.md)，再按下方说明建环境。装好后用[环境自检与第一张图](docs/first.md)核对输出。三课共用一套环境。
 
 **已经跑过三课？** 进入[进阶实验](docs/advanced.md)，比较五个粒子盒初态、四种分子指纹设置和两套基组。然后按[结课研究](docs/capstone.md)交付一份从 CSV 就能独立复算的短报告。
@@ -82,6 +84,8 @@ uv pip check --python "$py"
 
 ## 1 · 分子动力学怎样发现不稳定？
 
+拍同一颗小球，为什么两本相册一样厚，记录的运动却不一样？先读[从液氩到速度 Verlet](docs/foundations.md#md)，分清程序算一步和相机存一帧。再用[配对和相关](docs/foundations.md#stats)判断独立重复有几个。
+
 **输入与环境。** 用上面环境中的 NumPy 和 OpenMM CPU。脚本在边长 1.80 nm 的立方体里放入 4 × 4 × 4 个中性粒子，每个质量 39.95 Da。每个方向给晶格点最多 0.02 nm 的随机扰动。相对的面彼此相接，隔着盒面的两粒子可能比看起来近。脚本按最近镜像检查所有粒子对，距离不大于 0.9σ 就停止。
 
 粒子间使用 Lennard–Jones 势 `4ε[(σ/r)¹² − (σ/r)⁶]`。σ = 0.34 nm 是势能过零的距离，ε = 1.0 kJ/mol 是势阱深度，r 是粒子间距。相互作用从截断距离的 80% 开始平滑减到零。截断小于半盒长，避免在截断范围内同时遇到同一粒子的多个镜像。
@@ -137,6 +141,10 @@ uv pip check --python "$py"
 </details>
 
 ## 2 · 虚拟筛选基础中，谁和查询分子最像？
+
+两份物种清单共有两种，合起来四种，相似度就是一半。[从物种清单到分子指纹](docs/foundations.md#bits)解释怎样把这个算法用到结构上，以及为什么不同结构会挤到同一个位置。
+
+**想学虚拟筛选？** 做完本课进入[虚拟筛选实习](docs/virtual-screening.md)。用 11 张卡片练习代码、平局处理和共识排名，再读 DockM8 和 G-screen。
 
 **输入与环境。** 这里只学习无靶点的二维相似性检索。用同一环境的 RDKit 打开[手写 CSV](inputs/molecules.csv)。第一列是唯一标识 `id`，第二列是用文本表示连接关系的 `smiles`。查询行 `propanol,CCCO` 表示 1-丙醇。可以先猜猜 1-丁醇和乙醇哪个得分更高。
 
@@ -196,6 +204,8 @@ uv pip check --python "$py"
 
 ## 3 · H₂ 的最低能量对应多长的键？
 
+调焦时，多拍几个焦距和换一个物镜解决的是两个问题。[从显微镜调焦到电子结构](docs/foundations.md#qm)先解释轨道、基组和自洽，再教你看两个负数中哪个能量更低。
+
 **输入与环境。** 用同一环境的 PySCF 在 CPU 上把两个氢核放在 `(0,0,0)` 和 `(0,0,r)`，坐标单位 Å，1 Å = 100 pm。电荷为 0，`spin = Nα − Nβ = 0`。两个电子以相反自旋占据同一空间轨道，这就是本例的限制性 Hartree–Fock（RHF）。基组是一组用来展开轨道的函数。先用很小的 STO-3G，在固定核坐标上求一次能量，再改变 r 逐点重复。
 
 **PowerShell**
@@ -252,3 +262,15 @@ uv pip check --python "$py"
 ## 复盘时留三句话
 
 写下改了哪个参数、在什么文件的哪一列看到了多大变化、这次计算回答不了什么。例如，“把步长从 1 fs 增到 4 fs，`total_kJ_mol` 相对首帧的最大偏差约增到 16 倍。1 ps 的对照还不足以说明长期稳定性。” [实测记录](docs/validation.md)列出了精度、资源和测试边界。
+
+## 章末选做 · 2026 年 JCR Q1 期刊论文能复现到哪一步？
+
+[五篇论文的操作手册](docs/papers-2026.md)列出 DOI、分区页码、原始文件、命令、注意事项和误差判读。按 2026 年 6 月发布的 2025 JIF 及所列学科选刊。这里提供局部复现方案，已检查输入并用自造数据测试代码，未运行论文分析。
+
+| 论文与工具 | 读者可以独立核查的部分 |
+|---|---|
+| [Zhou 等 · Nature Communications](docs/papers-2026.md#liquid) · OpenMM 数据 | 用图 6 的源表拟合四组扩散数据，对照插图斜率参数，识别一行缺失值 |
+| [Li 等 · Journal of Cheminformatics](docs/papers-2026.md#bits) · RDKit | 用图 1E 对应的三种长度重建 FreeSolv 词表，逐位核查差异 |
+| [Lacour 等 · Journal of Cheminformatics](docs/virtual-screening.md#dockm8) · DockM8 | 核对图 2 的三个文献对照，按表 4 匹配 79 组数据，检查富集倍数和相对富集 |
+| [Jung 等 · Journal of Cheminformatics](docs/virtual-screening.md#gscreen) · G-screen | 从表 3 比较三个数据集的整体排序与前 0.1%、1%、5% 表现 |
+| [Tancara 等 · Journal of Chemical Theory and Computation](docs/papers-2026.md#lih) · PySCF | 核查图 2 相关工作簿的十个 LiH 参考能。该刊在原子、分子与化学物理类为 Q1，物理化学类为 Q2 |

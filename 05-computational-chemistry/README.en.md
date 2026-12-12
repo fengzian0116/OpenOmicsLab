@@ -2,6 +2,8 @@
 
 [中文](README.md) · [Measurements and tolerances](docs/validation.md) · [References and licenses](REFERENCES.md)
 
+**Studying biology without statistics or quantum chemistry?** Start with [what one point represents](docs/foundations.en.md). Work out a mean, a paired difference and a similarity score on paper. Then choose a lab and finish with [five papers published in 2026](docs/papers-2026.en.md).
+
 **New to the command line?** Start with [a paper exercise](docs/first.en.md), then set up the environment below. Use [the environment check and first plot](docs/first.en.md) to verify the setup. All three labs share it.
 
 **Finished the three labs?** The [advanced labs](docs/advanced.en.md) compare five starting states, four fingerprint settings and two basis sets. The [capstone](docs/capstone.en.md) asks you to deliver a short report another reader can verify from CSV files.
@@ -82,6 +84,8 @@ Reusing a name overwrites that output. The exercises use `--out` to keep the def
 
 ## 1 · How can molecular dynamics reveal instability?
 
+Two photo albums show the same bead and have the same number of pictures. Why might they capture different motion? Read [from liquid argon to velocity Verlet](docs/foundations.en.md#md) to separate updates from saved frames. Use [pairing and correlation](docs/foundations.en.md#stats) to count independent repeats.
+
 **Input and environment.** Use NumPy and the OpenMM CPU platform from the environment above. The script places 4 × 4 × 4 neutral particles, each 39.95 Da, in a cube of side 1.80 nm. Each lattice coordinate gets up to 0.02 nm of random displacement. Opposite faces connect, so two particles across a boundary can be closer than they look. The script checks the nearest periodic image for every pair and stops if any separation is at most 0.9σ.
 
 The Lennard–Jones potential is `4ε[(σ/r)¹² − (σ/r)⁶]`. Here r is the separation, σ = 0.34 nm is where the potential crosses zero, and ε = 1.0 kJ/mol is the well depth. The interaction tapers smoothly to zero starting at 80% of the cutoff. A cutoff below half the side length keeps multiple images of the same particle out of range of a given neighbor.
@@ -137,6 +141,10 @@ Look up `dt2.max_dE_over_K0` in `results/extra/md/summary.json`. We measured abo
 </details>
 
 ## 2 · Virtual screening fundamentals. Which molecule resembles the query?
+
+Two species lists share two species among four in their union, giving a similarity of one half. [From species lists to molecular fingerprints](docs/foundations.en.md#bits) shows how to apply this idea to structures and why different features can share a slot.
+
+**Interested in virtual screening?** Continue to the [virtual screening lab](docs/virtual-screening.en.md) after this lesson. Write code, handle ties and combine rankings with eleven cards, then read DockM8 and G-screen.
 
 **Input and environment.** This exercise covers target-free 2D similarity search. Use RDKit in the same environment to open the [hand-written CSV](inputs/molecules.csv). The first field is a unique `id` and the second is a `smiles` string describing connectivity. The query row `propanol,CCCO` represents 1-propanol. Predict whether 1-butanol or ethanol will score higher.
 
@@ -196,6 +204,8 @@ In `results/extra/similarity/summary.json`, `changed` goes from 2 to 6. Butanol 
 
 ## 3 · At what bond length does H₂ have its lowest energy?
 
+Trying more focus settings and changing the objective solve different problems. [From a microscope to electronic structure](docs/foundations.en.md#qm) introduces orbitals, basis sets and self-consistency, then shows how to compare two negative energies.
+
 **Input and environment.** Use PySCF on the CPU in the same environment. Place two hydrogen nuclei at `(0,0,0)` and `(0,0,r)` in Å, where 1 Å = 100 pm. Set charge to 0 and `spin = Nα − Nβ = 0`. Two electrons of opposite spin occupy the same spatial orbital in this restricted Hartree–Fock (RHF) model. A basis set supplies the functions used to represent orbitals. Start with the small STO-3G basis. Calculate one energy at fixed nuclear positions, then repeat at a series of distances r.
 
 **PowerShell**
@@ -252,3 +262,15 @@ In `results/extra/h2/summary.json` the fine-grid minimum moves to 0.73 Å. At 0.
 ## Write down three observations
 
 Record the parameter you changed, the size of the change with the file and column that support it, and a question the calculation leaves open. For example, “Increasing the step from 1 fs to 4 fs increased the largest change in `total_kJ_mol` from the first frame by about a factor of 16. This 1 ps comparison cannot establish long-term stability.” See the [run record](docs/validation.md) for precision, resource use and test coverage.
+
+## Optional · What can you reproduce from 2026 papers in JCR Q1 journals?
+
+The [paper guide](docs/papers-2026.en.md) provides DOIs, category pages, inputs, commands, pitfalls and interpretation. Journal selection uses the 2025 JIF in the specified categories from the June 2026 release. These partial reproduction plans have input checks and synthetic code tests. We did not run the paper analyses.
+
+| Paper and tool | What a reader can check |
+|---|---|
+| [Zhou et al. · Nature Communications](docs/papers-2026.en.md#liquid) · OpenMM data | Fit four groups in Fig. 6, compare slope parameters to the inset and identify a missing value |
+| [Li et al. · Journal of Cheminformatics](docs/papers-2026.en.md#bits) · RDKit | Rebuild the FreeSolv vocabularies at three lengths associated with Fig. 1E and compare indices |
+| [Lacour et al. · Journal of Cheminformatics](docs/virtual-screening.en.md#dockm8) · DockM8 | Match 79 groups from Table 4 and check fold and relative enrichment for three literature comparators in Fig. 2 |
+| [Jung et al. · Journal of Cheminformatics](docs/virtual-screening.en.md#gscreen) · G-screen | Compare overall ranking with early performance at 0.1%, 1% and 5% in Table 3 |
+| [Tancara et al. · Journal of Chemical Theory and Computation](docs/papers-2026.en.md#lih) · PySCF | Check ten LiH references linked to Fig. 2. The journal is Q1 in atomic, molecular and chemical physics and Q2 in physical chemistry |

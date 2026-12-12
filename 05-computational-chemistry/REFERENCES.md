@@ -2,6 +2,12 @@
 
 [12 个教学仓库与本章练习的对应关系 / 12 teaching repositories mapped to exercises](docs/teaching-sources.md)
 
+方法史与初学者讲解 / Method history and foundations · [中文](docs/foundations.md) · [English](docs/foundations.en.md)
+
+2026 年论文、JCR 分区与作者数据版本 / Papers, JCR categories and data revisions · [中文](docs/papers-2026.md) · [English](docs/papers-2026.en.md) · [URL 与 SHA-256 / Source manifest](scripts/paper_inputs.py)
+
+虚拟筛选的排名指标与论文复核 / Virtual screening, ranking metrics and paper checks · [中文](docs/virtual-screening.md) · [English](docs/virtual-screening.en.md)
+
 [中文教程](README.md) · [English guide](README.en.md) · [验证记录 / Validation](docs/validation.md)
 
 查阅日期 / Accessed 2026-12-13. 版本以[依赖锁](requirements.txt)和已安装发行包的元数据为准。在线手册可能随版本更新。
