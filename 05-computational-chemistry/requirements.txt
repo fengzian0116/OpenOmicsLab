@@ -1,0 +1,46 @@
+contourpy==1.3.3
+    # via matplotlib
+cycler==0.12.1
+    # via matplotlib
+fonttools==4.69.1
+    # via matplotlib
+h5py==3.16.0
+    # via pyscf
+kiwisolver==1.5.1
+    # via matplotlib
+matplotlib==3.11.2
+    # via -r 05-computational-chemistry/requirements.in
+numpy==2.3.5
+    # via
+    #   -r 05-computational-chemistry/requirements.in
+    #   contourpy
+    #   h5py
+    #   matplotlib
+    #   openmm
+    #   pyscf
+    #   rdkit
+    #   scipy
+openmm==8.6.1
+    # via -r 05-computational-chemistry/requirements.in
+packaging==26.4
+    # via matplotlib
+pillow==13.0.0
+    # via
+    #   matplotlib
+    #   rdkit
+psutil==7.2.2
+    # via pyscf
+pyparsing==3.3.3
+    # via matplotlib
+pyscf==2.15.1
+    # via -r 05-computational-chemistry/requirements.in
+python-dateutil==4.0.0
+    # via matplotlib
+rdkit==2026.9.3
+    # via -r 05-computational-chemistry/requirements.in
+scipy==1.17.1
+    # via pyscf
+setuptools==84.2.1
+    # via pyscf
+tzdata==2026.6
+    # via python-dateutil

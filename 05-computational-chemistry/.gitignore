@@ -1,0 +1,9 @@
+/.venv*/
+/results/
+/.local/
+__pycache__/
+*.py[cod]
+*.dcd
+*.npy
+*.npz
+*.log

@@ -1,0 +1,15 @@
+id,smiles
+propanol,CCCO
+ethanol,CCO
+butanol,CCCCO
+pentanol,CCCCCO
+isopropanol,CC(O)C
+methanol,CO
+propane,CCC
+butane,CCCC
+propanal,CCC=O
+acetone,CC(=O)C
+ethyl_methyl_ether,CCOC
+ethylene_glycol,OCCO
+ethanol_copy,OCC
+broken,C1CC
