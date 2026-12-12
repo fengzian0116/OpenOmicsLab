@@ -1,6 +1,50 @@
-# OpenOmicsLab
+# OpenOmicsLab · 从零开始做组学分析
 
-[English](README.en.md) · 用 R 学习组学数据分析。前四章编写中。
+**简体中文** · [English](README.en.md) · [下载完整 ZIP](https://github.com/fengzian0116/OpenOmicsLab/archive/refs/heads/main.zip) · [安装与排错](docs/setup.md) · [许可与引用](docs/reuse.md)
 
-[第五部分协作提示词](handoff/05-prompt.zh-CN.md) · [English handoff](handoff/05-prompt.en.md)
+第一次打开 R，也能从一张表开始。先跑模拟数据，核对图表，再换成自己的输入。每章有完整脚本、逐步讲解、双语注释、参数练习和错误示范。
 
+## 先出一张图
+
+1. 安装 [R](https://cran.r-project.org/) 并解压项目。用 RStudio 双击打开 `OpenOmicsLab.Rproj`。只有 R 的话，把工作目录切换到含 `start.R` 的文件夹。
+2. 把这一行复制到 **R 控制台**。不需要安装额外的包。
+
+```r
+source("start.R", encoding = "UTF-8")
+```
+
+打开 [示例图](docs/first-result.png) 与自己生成的 `results/start/effects.png` 对照。模拟的 16 个独立样本分属两个批次。Feature_A 的调整后差值约为 1.046 个 log₂ 单位，换算成比例约为 2.06 倍。把 [start.R](start.R) 顶部的 `shift` 从 1.25 改成 0 再跑一次。哪个点移动了？哪些列也跟着变？[查看答案](docs/setup.md#练习答案)
+
+## 选你的第一章
+
+| 你手上有什么 | 打开教程 | 先学会判断什么 |
+|---|---|---|
+| 计数表、蛋白或代谢物强度表 | [01 · 入门转录组与多组学](01-bulk/README.md) | 读表清洗、批次、DESeq2 与 limma、GO / KEGG / GSEA / GSVA、LASSO、SVM 和 WGCNA 的结果各能说明什么 |
+| 单细胞 UMI 矩阵或 10X 输出 | [02 · 单细胞转录组](02-single-cell/README.md) | 质控、双细胞识别、Seurat 聚类、UMAP、标记基因、注释及按供者汇总的差异分析 |
+| 带空间坐标的矩阵或经典 Visium 输出 | [03 · 空间转录组](03-spatial/README.md) | 条形码对齐、组织掩膜、空间域、邻接图、Moran’s I 及参考谱混合比例 |
+| GWAS、QTL 汇总数据或 LD 矩阵 | [04 · Post-GWAS](04-post-gwas/README.md) | 等位基因对齐、MR、两种 PWMR、Genomic SEM、SuSiE 和共定位 |
+| 进一步分析关联区域 | [04 扩展 · 外部工具](04-post-gwas/external/README.md) | SMR / HEIDI、FUSION、FOCUS 与 FINEMAP 各自回答什么问题 |
+| 另一台装有计算化学环境的电脑 | [05 · 交给 AI 的详细提示词](handoff/05-prompt.zh-CN.md) | 分子动力学、虚拟筛选基础、量子化学。当前交付为协作任务说明，教程待提交 |
+
+## 按章安装与运行
+
+在项目根目录的 R 控制台执行。第二行列出当前包版本，第三行只为缺少的依赖发起安装。已经配好环境可跳过安装。把数字 `1` 换成 `2`、`3` 或 `4` 就能切换章节。
+
+```r
+source("lab.R", encoding = "UTF-8")
+lab("check", 1)
+lab("install", 1)
+lab("run", 1)
+```
+
+想跑全部主示例，使用 `lab("install")` 和 `lab("run")`，再执行 `source("gallery.R")` 生成下图。输出保存在 `results/`，重跑会覆盖同名示例结果。个人原始数据请另存到受保护位置。
+
+![四个模拟示例的实际结果。左上为组间差异，右上为单细胞分群，左下为空间表达域，右下为变异纳入概率。](docs/gallery.png)
+
+*每幅图来自独立的模拟练习。颜色仅在各自面板内有意义。* [重画总览](gallery.R) · [核对版本和结果](docs/setup.md) · [贡献指南](CONTRIBUTING.md)
+
+## 已验证的范围
+
+- Windows、R 4.4.1、Bioconductor 3.20 下跑通四章主示例、可选 GO、SMR 和 FUSION。主示例安装好依赖后可离线运行。它们从定量矩阵或汇总统计量开始，不包含从原始测序读段开始的全部流程。
+- 在线 KEGG、真实全基因组 LDSC、FOCUS 和 FINEMAP 外部程序提供操作说明，尚未端到端验证。第 4 章实跑的是模拟协方差输入的 Genomic SEM 第二阶段。示例中的效应和排名不能用作真实研究证据。
+- 本项目的原创代码与配套文档采用 [MIT 许可](LICENSE)。数据库、外部程序与权重适用各自条款，仓库不打包分发这些资源。见[复用与引用说明](docs/reuse.md)。

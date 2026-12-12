@@ -1,0 +1,9 @@
+package,source,required
+Matrix,CRAN,TRUE
+Seurat,CRAN,TRUE
+SeuratObject,CRAN,TRUE
+BiocParallel,Bioconductor,TRUE
+scDblFinder,Bioconductor,TRUE
+SingleCellExperiment,Bioconductor,TRUE
+edgeR,Bioconductor,TRUE
+statmod,CRAN,TRUE

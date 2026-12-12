@@ -1,0 +1,5 @@
+package,source,required
+SpatialExperiment,Bioconductor,TRUE
+SummarizedExperiment,Bioconductor,TRUE
+S4Vectors,Bioconductor,TRUE
+Seurat,CRAN,FALSE

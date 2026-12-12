@@ -1,0 +1,5 @@
+package,source,required
+MendelianRandomization,CRAN,TRUE
+GenomicSEM,GitHub,TRUE
+susieR,CRAN,TRUE
+coloc,CRAN,TRUE

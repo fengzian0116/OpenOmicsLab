@@ -1,0 +1,13 @@
+package,source,required
+DESeq2,Bioconductor,TRUE
+SummarizedExperiment,Bioconductor,TRUE
+limma,Bioconductor,TRUE
+fgsea,Bioconductor,TRUE
+GSVA,Bioconductor,TRUE
+BiocParallel,Bioconductor,TRUE
+glmnet,CRAN,TRUE
+e1071,CRAN,TRUE
+WGCNA,CRAN,TRUE
+clusterProfiler,Bioconductor,FALSE
+org.Hs.eg.db,Bioconductor,FALSE
+AnnotationDbi,Bioconductor,FALSE
