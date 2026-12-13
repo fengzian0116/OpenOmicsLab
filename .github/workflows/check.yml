@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
@@ -22,3 +22,26 @@ jobs:
           Rscript --vanilla lab.R advanced 1
           Rscript --vanilla lab.R advanced 2
           Rscript --vanilla lab.R advanced 3
+  chemistry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check bilingual commands, links and the three Word editions
+        run: python3 tests/chemistry_docs.py
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
+        with:
+          r-version: '4.4.1'
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Build the chapter's CPU environment from the lock
+        run: Rscript --vanilla lab.R install 5
+      - name: Check the R entry point and three example outputs
+        run: Rscript --vanilla tests/chemistry.R
+      - name: Run offline teaching tests without paper data
+        run: |
+          "$HOME/.venvs/openomicslab-05/bin/python" -m unittest discover -s 05-computational-chemistry/tests -p 'test_*.py' -v
