@@ -101,6 +101,8 @@ These are one-way model half-lives. Equilibration in a reversible system depends
 <a name="cplot"></a>
 ## C5   Check the plot and units on invented data
 
+If you still see the Python prompt `>>>`, enter `exit()` to return to the terminal. Set `c` and `py` as in [your first session](manuscript.en.md#orientation) before continuing.
+
 **Windows PowerShell**
 
 ```powershell

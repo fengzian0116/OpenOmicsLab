@@ -2,6 +2,23 @@
 
 [中文教程](../README.md) · [English guide](../README.en.md) · [依赖锁 / Lock](../requirements.txt) · [许可 / Licenses](../REFERENCES.md)
 
+## 2026-12-13 · 全书整合 / Book integration
+
+在图解版 `12acccc` 基础上用第二台 Windows 电脑核验。R 4.4.1 通过 [lab.R](../../lab.R) 启动独立的 Python 3.11.18，uv 0.13.13 安装 18 个锁定包。全新测试副本的项目目录含中文和空格。这里是独立复跑，原作者工作站记录保留在下方。
+
+On a second Windows machine, R 4.4.1 launched Python 3.11.18 via [lab.R](../../lab.R) with 18 packages installed by uv 0.13.13. A fresh export of the illustrated chapter at `12acccc` plus the integration changes ran in a path with Chinese characters and spaces. The original workstation record follows below.
+
+| 复核 / Check | 本机结果 / Local result |
+|---|---|
+| [环境与三课 / Setup and labs](../../docs/setup.md#chemistry) | Windows 中文虚拟环境路径下插件未加载。项目保留中文路径，虚拟环境改用 ASCII 路径后通过。The CPU plugin was missing in a Chinese venv path. An ASCII venv worked with the project path unchanged. |
+| [R 独立核对 / R cross-check](../../tests/chemistry.R) | 1 和 4 fs 两组均为 51 个时间点，按 10⁻¹⁰ ps 容差核对。11 条排名中 2 条变动。H₂ 最低点为 0.75 和 0.71 Å。Both time grids matched, two ranks changed and both minima agreed. |
+| [进阶 / Advanced](advanced.en.md) | 5 个初态下 4 fs 的最大相对能量偏差均大于 1 fs。两基组 242 个点收敛。三组表格通过校验后重绘。All five paired differences were positive, all 242 points converged and all three redraws passed. |
+| [离线测试 / Offline tests](../tests) | 35/35，含同一时间格重复占用、空运行名和 Windows 保留名反例。Covers duplicate frame mapping, empty run names and reserved Windows names. |
+| [应用示例 / Workshops](manuscript.en.md) | A、B、C 的 `--demo` 和 11 张卡的 `classroom` 练习均完成。Synthetic examples only. No author-data calculations or external GROMACS run. |
+| [网页与 Word / Publishing checks](../../tests/chemistry_docs.py) | 29 个 Markdown 文件，三份 Word 的书签分别为 99、99、198，内嵌图片分别为 20、20、29。核对本地链接、命令、书签目标和图片摘要。Checked local links, commands, bookmark targets and image hashes. External site availability and page rendering were outside this check. |
+
+从根目录按[贡献指南](../../CONTRIBUTING.md)复跑。自动检查与本机使用相同的依赖锁，不取论文附件。Follow the [contributor instructions](../../CONTRIBUTING.md) at the root. The hosted job uses the same dependency lock and skips paper downloads.
+
 ## 2026-12-13 · CPU
 
 同一台 AMD Ryzen 9 9950X3D 工作站，16 核、32 线程，物理内存约 125 GiB，WSL 可见约 94 GiB。分别从空虚拟环境安装 18 个锁定发行包并通过 `uv pip check`。Windows 用在线源与本地缓存，WSL 用 PowerShell 下载的 Linux wheel 离线安装。两侧均已具备 Python 3.11.18 与 uv 0.13.13。OpenMM CPU 与 PySCF 各设 1 个计算线程，三课串行。

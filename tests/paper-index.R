@@ -21,6 +21,9 @@ local({
     stopifnot(all(vapply(a$doi,function(x) grepl(x,s,fixed=TRUE),logical(1))))
   }
   source("papers.R",local=TRUE,encoding="UTF-8")
+  # Chemistry has its own study guides. Do not pool them with the Q4 cases.
+  # 第五章按独立教材索引，不计入前四章的第四季度论文。
+  stopifnot(all(file.exists(paper(5))), inherits(try(paper(5, 1), silent=TRUE), "try-error"))
   src <- read.csv("docs/figure-inputs.csv",stringsAsFactors=FALSE)
   stopifnot(all(src$id %in% a$id),!anyDuplicated(src[c("id","attachment")]),
             all(src$bytes>0),all(grepl("^[0-9a-f]{64}$",src$sha256)),

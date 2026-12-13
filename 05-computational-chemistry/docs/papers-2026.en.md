@@ -38,7 +38,7 @@ py="$HOME/.venvs/openomicslab-05/bin/python"
 "$py" "$c/tests/test_papers_2026.py" -v
 ```
 
-Expect five tests and `OK`. They cover a corrupted file, a log fit with a missing row, unequal bit sets with equal sizes, two artificial sets of energy levels and error arithmetic on a mock table. The tests passed on Windows and WSL2. Each exercise has two stages.
+Expect five tests and `OK`. They cover a corrupted file and invalid run names, a log fit with a missing row, unequal bit sets with equal sizes, two artificial sets of energy levels and error arithmetic on a mock table. Each exercise has two stages.
 
 1. **Prepare.** `--fetch` obtains only the pinned data for that exercise in the chapter's `.local/papers-2026/` and verifies SHA-256 and structure. `--check` repeats verification offline. Stop here if you only want to inspect the inputs. Analysis commands are in the expandable sections.
 2. **Calculate.** Readers can optionally use `--run first` to write `results/papers-2026/TASK/first/` under the chapter. TASK is `liquid`, `bits` or `lih`. Use `--run second` for another attempt. Check `status`, versions and input hashes in `summary.json`. A `complete` run still needs comparison against the published data.

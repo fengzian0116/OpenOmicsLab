@@ -101,6 +101,8 @@ print(round(log(2) / k, 6))
 <a name="cplot"></a>
 ## C5　先用自造数据核对图和单位
 
+若仍看到 Python 的 `>>>`，输入 `exit()` 回到终端。按[第一次上机](manuscript.md#orientation)设置 `c` 和 `py` 后执行下方命令。
+
 **Windows PowerShell**
 
 ```powershell

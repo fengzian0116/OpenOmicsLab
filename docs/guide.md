@@ -1,6 +1,8 @@
-# 前四章学习路线 · 从一张图到一项可复核的研究
+# 五章学习路线 · 从一张图到一项可复核的研究
 
 [English](guide.en.md) · [首页](../README.md) · [安装排错](setup.md) · [12 篇论文](papers.md) · [研究方案](protocol.md) · [26 个固定版本的 GitHub 来源](sources.md)
+
+学计算化学可以[直接跳到第五章](#chemistry)。学组学分析可以从下方的 R 练习开始。
 
 ## 第一次打开 R
 
@@ -55,6 +57,35 @@ lab("advanced", 1)
 ![每条连线连接同一供者的两个条件，图中展示配对表达与敏感性。](pairing.png)
 
 再从[论文目录](papers.md)选一篇。实际操作从论文报告的效应量开始，沿着代码找到原始输入和匹配键。记录一个成功复现的数值、一次未通过的检查或敏感性结果，以及一个暂时不能回答的问题。
+
+<a name="chemistry"></a>
+## 第五章 · 用 R 核对 Python 的结果
+
+五章都能用同一种方法做敏感性分析。固定输入，只改变一个条件，再问哪些结论能保留。组学分析得到的关联基因名单本身无法确定分子结构或证明结合。这里直接用第五章的自建教学材料。
+
+[免安装读图](../05-computational-chemistry/docs/first.md) · [环境准备](setup.md#chemistry) · [三种 Word 教材](../05-computational-chemistry/docs/README.md) · [12 个计算化学教学仓库](../05-computational-chemistry/docs/teaching-sources.md)
+
+环境就绪后，试着核对一个判断。如果第一名没变，保留前两名的名单会不会变？先猜，再看表。
+
+```r
+source("lab.R", encoding = "UTF-8")
+out <- lab("run", 5)
+x <- read.csv(file.path(out, "similarity", "ranking.csv"))
+x[1:3, ]
+x$id[x$rank <= 2]
+x$id[x$alt_rank <= 2]
+sum(x$rank != x$alt_rank)
+```
+
+半径为 2 时，前两名是丁醇和乙醇。半径为 1 时，前两名是丁醇和戊醇，两者均为 0.875。按 ID 排列解决的是显示顺序，不能证明谁更好。把两处 2 改为 3，名单相同，但仍有两个名次变化。
+
+| 实验 | 在第五章 `results/` 下查什么 | 如何判断 |
+|---|---|---|
+| [分子动力学](../05-computational-chemistry/docs/advanced.md) | 对照 `md/dt1.csv` 和 `md/dt4.csv` 的 51 个对应时间点 | 比较步长要对齐物理时间。相邻帧不能算 51 次独立重复 |
+| [虚拟筛选](../05-computational-chemistry/docs/virtual-screening.md) | 对比 `similarity/ranking.csv` 的 `score` 与 `alt_score` | 截点处的同分处理会影响保留名单 |
+| [量子化学](../05-computational-chemistry/docs/foundations.md#qm) | 在 `h2/coarse.csv` 和 `h2/fine.csv` 分别找 `total_Eh` 最低的一行 | 同一基组下，采样最低点由 0.75 变为 0.71 Å。加密网格能减少离散误差，模型误差仍在 |
+
+运行 `lab("advanced", 5)` 比较多个初态、不同指纹和基组。随后从[三篇写作课](../05-computational-chemistry/docs/manuscript.md)或[五篇选读](../05-computational-chemistry/docs/papers-2026.md)中选择一篇。课堂示例使用自造数据，[验证记录](../05-computational-chemistry/docs/validation.md)另列原论文复核范围。
 
 ## 学习目标与持续更新
 

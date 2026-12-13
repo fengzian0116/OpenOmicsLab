@@ -163,6 +163,9 @@ def xvg_rows(raw, run, reference):
         require(math.isfinite(t) and math.isfinite(y) and t >= 0 and y >= 0, "Invalid XVG values")
         idx = round(t*10)
         require(idx < len(reference) and abs(t-reference[idx][0]) < 1e-5, "Wrong ns grid. Check -tu ns.")
+        # Require one measured point per reference frame, even within rounding tolerance.
+        # 每个参考帧只允许配对一次，防止时间舍入误差掩盖重帧和缺帧。
+        require(idx == len(pairs), "Missing or duplicate XVG grid index")
         require(not pairs or t > pairs[-1]["time_ns"], "Repeated or unsorted XVG time")
         ref = reference[idx][run]
         pairs.append(dict(run=run, time_ns=t, gmx_A=10*y, file_A=ref, delta_A=10*y-ref))

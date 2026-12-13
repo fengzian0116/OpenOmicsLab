@@ -2,7 +2,9 @@
 
 [English](HANDOFF.en.md) · [教材首页](README.md) · [12 篇论文索引](docs/papers.md) · [验证记录](docs/validation.md) · [方法与来源](docs/sources.md)
 
-**本轮已收尾，工作暂停。** 范围为第一至第四章。第五章由另一台电脑独立维护，本轮保留其提交 `7a24544`。接手前先检查远端 `main` 和本地改动。下列待办尚未执行，没有定时任务。
+**第五章已整合。** 在 `12acccc` 的图解版上接入[五章路线](docs/guide.md)、[R 启动入口](docs/setup.md#chemistry)和[独立测试](05-computational-chemistry/docs/validation.md)。`lab("run", 5)` 调用专用 Python 环境，`all` 只跑前四章。`paper(5)` 列出计算化学教材入口。3 篇应用与 5 篇选读均早于第四季度，课堂演示使用自造数据。Word 版 B8 的 WSL 变量勘误见[下载页](05-computational-chemistry/docs/README.md)。
+
+后续同步前检查远端 `main` 和本地改动。前四章原交接记录保留在下方。旧建章提示词仅供归档，维护流程见[贡献指南](CONTRIBUTING.md)。
 
 ## 已交付
 
@@ -27,7 +29,7 @@
 | [04-2 Fragoso-Bargas](04-post-gwas/papers/height.md) | 6 幅主图中的生长、IVW、蛋白平台与多重检验 | 一对加权中位数模型报告的工具数不同 |
 | [04-3 Francis](04-post-gwas/papers/francis.md) | 固定效应合并、可信集、6,970 条 SMR 记录 | 按基因名及 Ensembl ID 得到 51 与 57 个交集，待核映射版本 |
 
-## 复跑本次收尾
+## 复跑前四章上次收尾
 
 使用 Windows R 4.4.1，在仓库根目录运行。前两条只需基础 R。最后一条在缺包时安装并从公开来源下载约 76.4 MB。已从空数据缓存通过 20 项数值核对，也从 `9656843` 导出副本重跑了入门和扩展。完整命令和其余依赖见[验证记录](docs/validation.md)。
 

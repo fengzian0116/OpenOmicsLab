@@ -162,9 +162,13 @@ def main():
     action.add_argument("--check", action="store_true", help="offline input check only")
     action.add_argument("--run", metavar="NAME", help="offline analysis in a new result directory")
     args = parser.parse_args()
+    if args.run is not None:
+        require(re.fullmatch("[a-z][a-z0-9_-]{0,31}", args.run)
+                and not re.fullmatch("(con|aux|nul|prn|com[0-9]|lpt[0-9])", args.run),
+                "Use a short lowercase run name, e.g. first")
     files = verified_files(args.task, fetch=args.fetch)
     data = READERS[args.task](files)
-    if not args.run:
+    if args.run is None:
         print(args.task, "input OK / 输入检查通过", len(files), "file(s). No analysis / 未计算。")
         if args.task == "classroom":
             require(data.is_file(), "Missing chapter input")
@@ -184,7 +188,6 @@ def main():
         else:
             print("Distances / 距离点数", len(data), "Angstrom", data[0][0], "-", data[-1][0])
         return
-    require(re.fullmatch("[a-z][a-z0-9_-]{0,31}", args.run), "Use a short lowercase run name")
     out = ROOT / "results" / "papers-2026" / args.task / args.run
     require(not out.exists(), "Choose a new --run name")
     out.mkdir(parents=True, exist_ok=False)

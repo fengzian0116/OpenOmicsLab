@@ -1,12 +1,14 @@
-# OpenOmicsLab · 从零开始做组学分析
+# OpenOmicsLab · 从零开始做组学分析与计算化学
 
 **简体中文** · [English](README.en.md) · [下载完整 ZIP](https://github.com/fengzian0116/OpenOmicsLab/archive/refs/heads/main.zip) · [安装与排错](docs/setup.md) · [许可与引用](docs/reuse.md)
 
-第一次打开 R，也能从一张表开始。先跑模拟数据，核对图表，再换成自己的输入。每章有完整脚本、逐步讲解、双语注释、参数练习和错误示范。
+第一次做分析，可以从一张表或一幅图开始。前四章在 R 里读表、建模和复核论文。第五章用独立的 Python 环境做 CPU 实验，也能从 R 启动。每课先跑示例，读懂输出，再改一个参数。
 
 **前四章学习路线**　[按手头数据选练习](docs/guide.md) · [8 个真实样本的配对分析](01-bulk/paired-study.md) · [研究方案与投稿核查表](docs/protocol.md) · [26 个 GitHub 来源](docs/sources.md)
 
 **读论文，自己算一次**　[2026 年第四季度 12 篇论文](docs/papers.md) · [一条命令运行指定案例](papers.R) · [验证范围与未解决的差异](docs/validation.md) · [交接记录](HANDOFF.md)
+
+**第五章计算化学**　[免安装读图](05-computational-chemistry/docs/first.md) · [安装与基础实验](05-computational-chemistry/README.md) · [图解 Word 中文、英文和中英对照版](05-computational-chemistry/docs/README.md) · [3 篇应用](05-computational-chemistry/docs/manuscript.md) · [5 篇选读](05-computational-chemistry/docs/papers-2026.md)
 
 ## 先出一张图
 
@@ -28,9 +30,9 @@ source("start.R", encoding = "UTF-8")
 | 带空间坐标的矩阵或经典 Visium 输出 | [03 · 空间转录组](03-spatial/README.md) | 条形码对齐、组织掩膜、空间域、邻接图、Moran’s I 及参考谱混合比例 |
 | GWAS、QTL 汇总数据或 LD 矩阵 | [04 · Post-GWAS](04-post-gwas/README.md) | 等位基因对齐、MR、两种 PWMR、Genomic SEM、SuSiE 和共定位 |
 | 进一步分析关联区域 | [04 扩展 · 外部工具](04-post-gwas/external/README.md) | SMR / HEIDI、FUSION、FOCUS 与 FINEMAP 各自回答什么问题 |
-| 独立维护的计算化学环境 | [05 · 已有计算化学教程](05-computational-chemistry/README.md) | 由另一台电脑维护，另见[协作说明](handoff/05-prompt.zh-CN.md) |
+| 分子结构、时间序列或能量表 | [05 · 计算化学](05-computational-chemistry/README.md) | 虚拟筛选排名、分子动力学的时间步长、量子化学能量曲线各能支持什么结论 |
 
-## 按章安装与运行
+## 前四章 · 按章安装与运行
 
 在项目根目录的 R 控制台执行。第二行列出当前包版本，第三行只为缺少的依赖发起安装。已经配好环境可跳过安装。把数字 `1` 换成 `2`、`3` 或 `4` 就能切换章节。
 
@@ -47,8 +49,23 @@ lab("run", 1)
 
 *每幅图来自独立的模拟练习。颜色仅在各自面板内有意义。* [重画总览](gallery.R) · [核对版本和结果](docs/setup.md) · [贡献指南](CONTRIBUTING.md)
 
+## 第五章 · 从 R 启动 Python，或直接用终端
+
+先准备 [uv 和专用环境](docs/setup.md#chemistry)。已有环境可跳过安装行。不使用 R 的读者可直接跟着[终端版](05-computational-chemistry/README.md#先跑一次)操作。第五章需单独选 `5`，`all` 仍然只跑前四章。
+
+```r
+source("lab.R", encoding = "UTF-8")
+lab("install", 5)   # 首次安装，已有环境只检查
+lab("check", 5)     # 看到 READY 后继续
+out <- lab("run", 5)
+head(read.csv(file.path(out, "similarity", "ranking.csv")), 3)
+```
+
+看前 3 行。第 2、3 名换了顺序，改半径后前两名其实同分。跟着[跨章节练习](docs/guide.md#chemistry)核对原因。进阶模式为 `lab("advanced", 5)`。输出位于 `05-computational-chemistry/results/`。同名基础和进阶结果会被覆盖。
+
 ## 已验证的范围
 
 - Windows、R 4.4.1、Bioconductor 3.20 下跑通四章主示例、可选 GO、SMR 和 FUSION。主示例安装好依赖后可离线运行。它们从定量矩阵或汇总统计量开始，不包含从原始测序读段开始的全部流程。
 - 在线 KEGG、真实全基因组 LDSC、FOCUS 和 FINEMAP 外部程序提供操作说明，尚未端到端验证。第 4 章实跑的是模拟协方差输入的 Genomic SEM 第二阶段。示例中的效应和排名不能用作真实研究证据。
+- 第五章已运行基础、进阶和自造数据的应用示例。[验证记录](05-computational-chemistry/docs/validation.md)区分课堂计算和论文原始数据。第五章 8 篇导读单独列出，未并入前四章的 12 篇第四季度论文。
 - 本项目的原创代码与配套文档采用 [MIT 许可](LICENSE)。数据库、外部程序与权重适用各自条款，仓库不打包分发这些资源。见[复用与引用说明](docs/reuse.md)。

@@ -2,6 +2,8 @@
 
 [English](README.en.md) · **下载图解版 DOCX**　[中文版 100 页](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.zh-CN.docx)　[English](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.en.docx)　[中英对照版 199 页](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.bilingual.docx)　[教材目录](docs/README.md)
 
+[全书首页](../README.md) · [从 R 启动](../docs/setup.md#chemistry) · [用 R 复算](../docs/guide.md#chemistry) · [Word 版勘误](docs/README.md)
+
 ![第五章课堂示例。12 张卡筛到 2 张、四条模拟轨迹、两个方向的能垒。](docs/figures/cover.png)
 
 **这门课的作业是一篇研究论文初稿。** 从[三篇应用论文的任务单](docs/manuscript.md)中选一篇。跟着作者找原始数据，自己画一张图、写一段结果，再用[写作与投稿练习](docs/submission.md)说明自己的研究可以新增什么证据。
@@ -26,7 +28,7 @@
 
 ## 先跑一次
 
-在准备存放项目的文件夹里打开终端。需要 Git 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。下列两行在 PowerShell 和 Bash 中都适用。已有仓库时跳过克隆，从能看到 `05-computational-chemistry` 目录的**仓库根目录**开始。
+若已下载并解压[完整 ZIP](https://github.com/fengzian0116/OpenOmicsLab/archive/refs/heads/main.zip)，跳过克隆，在能看到 `05-computational-chemistry` 目录的**仓库根目录**打开终端。也可用 Git 执行下面两行。两种方式都需要 [uv](https://docs.astral.sh/uv/getting-started/installation/) 来创建环境。
 
 ```text
 git clone https://github.com/fengzian0116/OpenOmicsLab.git
@@ -34,6 +36,8 @@ cd OpenOmicsLab
 ```
 
 **A · Windows 11 / PowerShell 7**。大多数 Windows 读者只需要这一条路线。下面创建专用 Python 环境，`$py` 是它的解释器路径，开头的 `&` 用来运行它。逐行执行，遇到错误先停下。
+
+Windows 建议将虚拟环境放在纯英文路径。项目路径含中文时，若本机用户数据路径全为英文，把下方 `$venv` 那行换为 `$venv = "$env:LOCALAPPDATA/OpenOmicsLab/venvs/ch05-311"`，否则另选一个英文空目录。后续课程重设 `$py` 时也要用这个位置。[原因和示例](../docs/setup.md#chemistry)。
 
 ```powershell
 $c = "05-computational-chemistry"
@@ -43,6 +47,7 @@ uv venv --python 3.11.18 "$venv"
 uv pip sync --python "$py" --only-binary :all: "$c/requirements.txt"
 uv pip check --python "$py"
 & $py --version
+& $py "$c/scripts/check_env.py"
 ```
 
 **B · WSL2 / Ubuntu 26.04 x86-64**。如果只跑 Windows，请直接跳到下一小节。本机 WSL 访问 PyPI 超时，以下是实测的离线安装办法。两边打开同一个仓库目录。先在 Windows PowerShell 用现有 Python 和 pip 下载 Linux 安装包，不会装进 Windows Python。
@@ -62,9 +67,10 @@ uv venv --python 3.11.18 "$venv"
 uv pip sync --python "$py" --no-index --find-links "$c/.local/linux" --only-binary :all: "$c/requirements.txt"
 uv pip check --python "$py"
 "$py" --version
+"$py" "$c/scripts/check_env.py"
 ```
 
-两条路线都应显示 `Python 3.11.18`，依赖检查应通过。[主要依赖](requirements.in)已拆出，实际安装用[完整版本锁](requirements.txt)。干净重建时先把 `venv` 变量改成一个新的空目录名，再从设置该变量的那一行开始执行。不要把 `uv pip sync` 指向已有的工作环境。重新打开终端只需重设环境块的前三行变量。
+本章实测 `Python 3.11.18`。检查器接受 3.11.x，会检查 18 个包的锁定版本、两张教学表和原生库。看到 `READY` 再继续。[主要依赖](requirements.in)已拆出，实际安装用[完整版本锁](requirements.txt)。干净重建时先把 `venv` 变量改成一个新的空目录名，再从设置该变量的那一行开始执行。不要把 `uv pip sync` 指向已有的工作环境。重新打开终端只需重设环境块的前三行变量。
 
 ### 一条命令跑三课，再用第二条命令验算
 

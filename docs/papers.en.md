@@ -4,6 +4,8 @@
 
 For a first reading exercise, try **01-3**. One supplementary workbook shows why the same raw P values can yield different numbers of discoveries. To begin with count matrices, use the GEO extension of **03-1**. To learn what could prevent others from reproducing your work, compare the text and tables of **01-2**.
 
+**Looking for chapter 5?** `paper(5)` lists the [three chemistry workshops](../05-computational-chemistry/docs/manuscript.en.md) and [five further studies](../05-computational-chemistry/docs/papers-2026.en.md). These eight papers appeared before Q4. Their classroom demos use synthetic data and are tracked separately.
+
 ## Run one study in R
 
 Open R at the project root. Read the linked lesson and review the terms of use first. `install = TRUE` installs the selected exercise's missing packages. The Lou refit uses Bioconductor and CRAN. The first run also downloads inputs from their original sources. Scripts verify SHA-256 on cached files. The repository does not redistribute upstream code or figures.

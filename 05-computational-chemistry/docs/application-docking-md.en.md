@@ -42,6 +42,8 @@ The paper reports (−)-menthol under materials and uses IT9 in model building. 
 
 ### Check four small files locally
 
+From the repository root, set `c` and `py` as in [your first session](manuscript.en.md#orientation). Use the commands for your terminal.
+
 **Windows PowerShell**
 
 ```powershell
@@ -54,7 +56,7 @@ The paper reports (−)-menthol under materials and uses IT9 in model building. 
 "$py" "$c/scripts/check_labels.py" --fetch
 ```
 
-Use [the session variables](manuscript.en.md#orientation). The [checker](../scripts/check_labels.py) verifies file hashes and checks atom names against masses. Use `--check` for an offline repeat. The script never loads a trajectory.
+The [checker](../scripts/check_labels.py) verifies file hashes and checks atom names against masses. Use `--check` for an offline repeat. The script never loads a trajectory.
 
 Report a discrepancy between records. Seek the production inputs, topology and atom map for each run before attributing a ligand identity. The public protein traces can still be checked.
 
@@ -197,14 +199,23 @@ The study describes preparation and equilibration. This lesson checks existing d
 
 [Zenodo files](https://zenodo.org/records/18472580)   [Supplement, page 18](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70759-8/MediaObjects/41467_2026_70759_MOESM1_ESM.pdf#page=18)   [GROMACS 2024.3 rms](https://manual.gromacs.org/2024.3/onlinehelp/gmx-rms.html)
 
-This is optional. Use a separate GROMACS installation in WSL2 Bash. Run the first three lines at the repository root. Before the last two, download `step6.6_equilibration.gro`, `index.ndx` and `step7_run1.xtc` through `step7_run4.xtc` into `$d`. The four XTC files total about 28.2 GB. Check each MD5 against the archive.
+This is optional and requires a separate GROMACS installation. After switching to WSL2 Bash, reset the variables at the same repository root. Adjust `py` if using a custom environment. Complete [the B5 workbook check](#bfile) first. The commands create the directory only after checking the environment, cached workbook and GROMACS. Resolve any errors before continuing.
 
 **WSL2 Bash**
 
 ```bash
+c=05-computational-chemistry
+py="$HOME/.venvs/openomicslab-05/bin/python"
 d="$c/.local/applications/md"
-mkdir -p "$d"
-gmx --version
+"$py" "$c/scripts/check_env.py" &&
+  "$py" "$c/scripts/applications.py" B --check &&
+  gmx --version &&
+  mkdir -p "$d"
+```
+
+Download `step6.6_equilibration.gro`, `index.ndx` and `step7_run1.xtc` through `step7_run4.xtc` into `$d`. The four XTC files total about 28.2 GB. Compare each MD5 with the archive. Keep this Bash session open for B10.
+
+```bash
 md5sum "$d"/*.xtc "$d"/index.ndx "$d"/*.gro
 gmx check -f "$d/step7_run1.xtc"
 ```

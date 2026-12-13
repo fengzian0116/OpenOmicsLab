@@ -1,5 +1,9 @@
 # 第五章　计算化学论文实战 / Writing a computational chemistry paper
 
+[全书首页](../../README.md) · [Book home](../../README.en.md) · [第五章](../README.md) · [Chapter 5](../README.en.md)
+
+**读者勘误 / Reader note**　Word 版 B8 切换到 WSL2 后需重新设置 `c`、`py` 和 `d`，再核对 B5 工作簿。请使用[更新后的命令](application-docking-md.md#bgmx)。For B8 in the Word editions, reset all three variables after switching to WSL2 and verify the B5 workbook. Use the [updated commands](application-docking-md.en.md#bgmx).
+
 ## 下载可编辑 Word 图解版 / Download the illustrated Word textbook
 
 | 版本 / Edition | 直接下载 / Download | GitHub 文件 / File |

@@ -35,6 +35,14 @@ class Exercises(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "SHA-256"):
                 inputs.verified_files("liquid", cache=self.out)
 
+        # An empty name must not switch from calculation to check-only mode.
+        # 空名字不得让计算悄悄变成输入检查。非法名字一律在读取数据前拒绝。
+        for name in ("", "nul", "con", "lpt1", "aux", "../out"):
+            with self.subTest(name=name), patch.object(sys, "argv", ["lab", "classroom", "--run", name]):
+                with patch.object(lab, "verified_files", side_effect=AssertionError("input read")):
+                    with self.assertRaisesRegex(ValueError, "run name"):
+                        lab.main()
+
     def test_missing_and_fit(self):
         # Artificial line, intentionally misleading fitted column. / 人工直线和误导性的拟合列。
         text = "# toy\npanel,h_label,T,N_over_TSconf,D_A,ln_D_fit,A,h\n"

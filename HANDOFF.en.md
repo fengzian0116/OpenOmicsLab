@@ -2,7 +2,9 @@
 
 [中文](HANDOFF.md) · [Start here](README.en.md) · [Paper index](docs/papers.en.md) · [Validation](docs/validation.en.md) · [Source review](docs/sources.en.md)
 
-**Work is paused after this checkpoint.** The scope covers chapters 1–4. Chapter 5 is maintained separately on another machine. Its update at `7a24544` was preserved. Check the latest remote `main` and any local changes before resuming. No follow-up work is scheduled.
+**Chapter 5 is integrated.** The illustrated edition at `12acccc` now has a [five-chapter guide](docs/guide.en.md), [R entry point](docs/setup.en.md#chemistry) and [separate checks](05-computational-chemistry/docs/validation.md). `lab("run", 5)` launches dedicated Python. `all` still covers the four R chapters. `paper(5)` lists the chemistry guides. The three workshops and five further studies predate Q4. Demos use invented data. See the [download page](05-computational-chemistry/docs/README.md) for the B8 correction about WSL variables in Word.
+
+Check the latest remote `main` and local changes before resuming. The earlier handoff for chapters 1–4 follows. The original chapter proposal is archival. See [contributing](CONTRIBUTING.md) for maintenance.
 
 ## What is available
 
@@ -27,7 +29,7 @@
 | [04-2 Fragoso-Bargas](04-post-gwas/papers/height.en.md) | Growth, IVW, proteomics and multiple testing across six main figures | One pair of weighted median models reports different instrument counts |
 | [04-3 Francis](04-post-gwas/papers/francis.en.md) | Fixed effects, credible sets and 6,970 SMR records | Overlap is 51 by symbol and 57 by Ensembl ID. Mapping version unresolved |
 
-## Verify the last change
+## Verify the earlier chapters 1–4 checkpoint
 
 Run at the repository root with Windows R 4.4.1. The first two commands use base R. The last installs missing packages and fetches about 76.4 MB from public sources. All 20 numerical checks passed from an empty data cache. Both the short and extended lessons ran again in an export of `9656843`. [Validation](docs/validation.en.md) lists the remaining commands and dependencies.
 

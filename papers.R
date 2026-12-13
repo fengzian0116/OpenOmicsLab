@@ -6,6 +6,16 @@ paper <- function(chapter = NULL, case = NULL, geo = FALSE, install = FALSE,
   index <- read.csv("docs/papers.csv", stringsAsFactors=FALSE)
   valid <- function(x,choices) length(x)==1L && x %in% choices
   if (!is.null(chapter)) {
+    if (valid(chapter, 5)) {
+      guides <- c("05-computational-chemistry/docs/README.md",
+                  "05-computational-chemistry/docs/papers-2026.md",
+                  "05-computational-chemistry/docs/papers-2026.en.md")
+      if (!is.null(case) || any(geo, install, figures, refit, academic_atlas, !is.null(genome)))
+        stop("Chapter 5 uses separate Python workshops / 第五章用独立的 Python 练习，见 ", guides[1])
+      message("Chapter 5 / 第五章 · 3 workshops + 5 further studies / 3 篇应用 + 5 篇选读\n",
+              paste(guides, collapse="\n"))
+      return(invisible(guides))
+    }
     if (!valid(chapter,1:4)) stop("Chapter / 章号 1–4")
     index <- index[index$chapter==chapter,]
   }

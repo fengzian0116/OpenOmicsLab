@@ -2,6 +2,8 @@
 
 [English](validation.en.md) · [学习路径](guide.md) · [论文核对表](papers.md) · [GitHub Actions](https://github.com/fengzian0116/OpenOmicsLab/actions/workflows/check.yml)
 
+第五章另见 [CPU 实测与整合记录](../05-computational-chemistry/docs/validation.md)。独立的[计算化学检查](../.github/workflows/check.yml)核对双语命令及 Word 版本，新建专用 Python 环境，通过 R 入口运行三个基础实验，再跑离线测试。
+
 ## 运行范围
 
 本地核对日期 2026-12-13，64 位 Windows，R 4.4.1，Bioconductor 3.20。使用项目根目录、UTF-8 和独立的 `Rscript --vanilla` 进程。可以在 PowerShell 中先执行 `$R = "D:\R\R-4.4.1\bin\Rscript.exe"`，再运行 `& $R --vanilla tests/smoke.R`。以下终端示例假设 `Rscript` 已在 PATH。装包见[基础环境](setup.md)、[真实配对研究](../01-bulk/paired-study.md)和[各论文入口](papers.md)。

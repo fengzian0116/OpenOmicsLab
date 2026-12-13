@@ -2,6 +2,23 @@
 
 [中文](setup.md) · [Home](../README.en.md) · [Package versions](tested-packages.csv)
 
+<a name="chemistry"></a>
+## Chapter 5 from R or a terminal
+
+Use the [Python instructions](../05-computational-chemistry/README.en.md#first-run) for a standalone setup, including the WSL offline option. If you already work in R, install [uv](https://docs.astral.sh/uv/getting-started/installation/), restart R and check that `Sys.which("uv")` returns a path. Run these lines from the repository root.
+
+```r
+source("lab.R", encoding = "UTF-8")
+lab("install", 5)
+lab("check", 5)
+out <- lab("run", 5)
+```
+
+- The first install uses uv to create a Python 3.11.18 environment and sync the [18 pinned distributions](../05-computational-chemistry/requirements.txt). Existing interpreters are checked without changing packages. A failed partial installation may need a fresh folder. `check`, `run` and `advanced` work offline after setup. `all` remains limited to chapters 1–4.
+- On Windows the default is `05-computational-chemistry/.venv-311`. When the project path includes non-ASCII characters the R launcher instead uses `%LOCALAPPDATA%/OpenOmicsLab/venvs/ch05-311` if that path is ASCII. With the tested Windows wheel a Chinese environment path could leave the OpenMM CPU plugin unavailable even after a successful dependency check. A path with spaces worked. The project can stay in its original location.
+- Linux and WSL use `~/.venvs/openomicslab-05`. If you already created a separate environment, set `Sys.setenv(OPENOMICSLAB_PYTHON = "D:/venvs/ch05/Scripts/python.exe")` to the full path of **your own interpreter** before calling `lab`. Use its `bin/python` on Linux. The override never installs packages and can be removed with `Sys.unsetenv("OPENOMICSLAB_PYTHON")`.
+- Look for `READY`. If the CPU plugin is unavailable, check `OPENMM_PLUGIN_DIR` and use an ASCII environment path. If any versions are missing, follow the terminal setup with a fresh environment and point R to it. [Recheck the output in R](guide.en.md#chemistry).
+
 ## First launch
 
 Extract the ZIP. Open `OpenOmicsLab.Rproj` and run `getwd()` and `file.exists("start.R")` in the Console. The second command should return TRUE. In plain R select the project directory from the File menu or use `setwd()`. Paste R blocks into the R console. Paste sh and powershell blocks into the terminal, without prompt characters.

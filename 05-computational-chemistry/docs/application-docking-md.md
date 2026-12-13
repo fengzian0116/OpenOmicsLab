@@ -42,6 +42,8 @@
 
 ### 在自己电脑上核对四个小文件
 
+从仓库根目录按[第一次上机](manuscript.md#orientation)设置 `c` 和 `py`，选择相应终端的命令。
+
 **Windows PowerShell**
 
 ```powershell
@@ -54,7 +56,7 @@
 "$py" "$c/scripts/check_labels.py" --fetch
 ```
 
-沿用[上机变量](manuscript.md#orientation)。[核对脚本](../scripts/check_labels.py)验证文件摘要，读取原子名和质量。把 `--fetch` 换成 `--check` 可离线重查。它没有读取大轨迹。
+[核对脚本](../scripts/check_labels.py)验证文件摘要，读取原子名和质量。把 `--fetch` 换成 `--check` 可离线重查。它没有读取大轨迹。
 
 结论先停在“记录之间存在差异”。请核对对应批次的生产输入、拓扑和原子映射。确认前，可复核公开的蛋白曲线。不要据此断言原作者实际模拟了哪一种化合物。
 
@@ -197,14 +199,23 @@ zoom deposited, 9
 
 [作者 Zenodo 清单](https://zenodo.org/records/18472580)　[补充材料第 18 页](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-70759-8/MediaObjects/41467_2026_70759_MOESM1_ESM.pdf#page=18)　[GROMACS 2024.3 的 rms 说明](https://manual.gromacs.org/2024.3/onlinehelp/gmx-rms.html)
 
-这一步可跳过。准备好独立安装的 GROMACS，打开 WSL2 Bash。先在仓库根目录执行下框前三行。把以下文件下载到 `$d` 后，再执行最后两行。需下载 `step6.6_equilibration.gro`、`index.ndx`、`step7_run1.xtc` 至 `step7_run4.xtc`。四个 XTC 共约 28.2 GB。对照每个文件的 MD5。
+这一步可跳过。需要另装 GROMACS。切换到 WSL2 Bash 后，从同一个仓库根目录重新设置变量。若用自定义虚拟环境，先改 `py`。请先完成 [B5 工作簿检查](#bfile)。下框依次检查环境、已缓存的工作簿和 GROMACS，全部成功才创建目录。若任何一项报错，先停下排查。
 
 **WSL2 Bash**
 
 ```bash
+c=05-computational-chemistry
+py="$HOME/.venvs/openomicslab-05/bin/python"
 d="$c/.local/applications/md"
-mkdir -p "$d"
-gmx --version
+"$py" "$c/scripts/check_env.py" &&
+  "$py" "$c/scripts/applications.py" B --check &&
+  gmx --version &&
+  mkdir -p "$d"
+```
+
+将 `step6.6_equilibration.gro`、`index.ndx`、`step7_run1.xtc` 至 `step7_run4.xtc` 下载到 `$d`。四个 XTC 共约 28.2 GB。对照归档逐个检查 MD5。B10 继续使用这个 Bash 窗口。
+
+```bash
 md5sum "$d"/*.xtc "$d"/index.ndx "$d"/*.gro
 gmx check -f "$d/step7_run1.xtc"
 ```

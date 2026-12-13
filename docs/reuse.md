@@ -6,6 +6,7 @@
 
 | 资源 | 本仓库如何处理 | 复用前查什么 |
 |---|---|---|
+| 第五章 | 原创示例、插图和 [Word 教材](../05-computational-chemistry/docs/README.md)，Python 包由读者另装 | 见[计算化学来源与许可](../05-computational-chemistry/REFERENCES.md)，逐项核对软件、论文、归档和图件条款。下载缓存留在本机 |
 | R 软件包 | 通过公开接口调用，不随项目分发包源码 | [实测版本和许可字段](tested-packages.csv)、`packageDescription("包名")$License`、包内 LICENSE 和 `citation("包名")` |
 | 模拟输入 | 脚本生成，预览来自这些模拟结果 | 报告种子、参数和模拟假定，与真实研究结果区分 |
 | GO | 可选示例读取用户本机注释包，不附数据快照 | [GO 许可与引用](https://geneontology.org/docs/go-citation-policy/)。公开使用其数据时按 CC BY 4.0 说明来源、版本、许可与改动 |

@@ -2,6 +2,8 @@
 
 [中文](validation.md) · [Learning path](guide.en.md) · [Paper checklist](papers.en.md) · [GitHub Actions](https://github.com/fengzian0116/OpenOmicsLab/actions/workflows/check.yml)
 
+For chapter 5 see the [CPU and integration record](../05-computational-chemistry/docs/validation.md). The separate [chemistry job](../.github/workflows/check.yml) checks both languages and the Word editions, creates a dedicated Python environment, runs the three labs from R and executes the offline tests.
+
 ## Scope
 
 Local review on 2026-12-13 used 64-bit Windows, R 4.4.1 and Bioconductor 3.20. Run from the project root with UTF-8 and separate `Rscript --vanilla` processes. In PowerShell, set `$R = "D:\R\R-4.4.1\bin\Rscript.exe"` and run `& $R --vanilla tests/smoke.R`. Commands below assume `Rscript` on PATH. See [core setup](setup.en.md), [the paired study](../01-bulk/paired-study.en.md) and [paper exercises](papers.en.md) for package installation.

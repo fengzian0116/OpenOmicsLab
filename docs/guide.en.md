@@ -1,6 +1,8 @@
-# Chapters 1–4 · From the first plot to a reproducible study
+# Five learning paths · From the first plot to a reproducible study
 
 [中文](guide.md) · [Home](../README.en.md) · [Troubleshooting](setup.en.md) · [12 papers](papers.en.md) · [Protocol](protocol.en.md) · [26 pinned GitHub sources](sources.en.md)
+
+For chemistry, [jump to chapter 5](#chemistry). For omics, start below with R.
 
 ## First time in R
 
@@ -55,6 +57,35 @@ The values above are checkpoints under fixed teaching assumptions. They cannot p
 ![The lines connect matched conditions within each donor. The second panel compares estimates and intervals under different models.](pairing.png)
 
 Next, pick a study from the [paper index](papers.en.md). Start with an effect and follow the script back to its input and matching keys. Record a successful calculation, a failed check or sensitivity result and one question that remains unanswered.
+
+<a name="chemistry"></a>
+## Chapter 5 · Check the Python results in R
+
+The idea behind a sensitivity analysis carries across all five chapters. Hold the input fixed, change one setting and ask which conclusion survives. A list of associated genes alone cannot specify a molecular structure or prove binding. Use the chapter's own examples.
+
+[Read a plot without installing](../05-computational-chemistry/docs/first.en.md) · [Set up the environment](setup.en.md#chemistry) · [Three Word editions](../05-computational-chemistry/docs/README.md) · [12 teaching repositories](../05-computational-chemistry/docs/teaching-sources.md)
+
+After setup, use this example to test a claim. If the first row stays the same, will you also keep the same two molecules? Make a prediction before examining the table.
+
+```r
+source("lab.R", encoding = "UTF-8")
+out <- lab("run", 5)
+x <- read.csv(file.path(out, "similarity", "ranking.csv"))
+x[1:3, ]
+x$id[x$rank <= 2]
+x$id[x$alt_rank <= 2]
+sum(x$rank != x$alt_rank)
+```
+
+With radius 2 the list contains butanol and ethanol. With radius 1 it contains butanol and pentanol, tied at 0.875. Sorting IDs breaks the display tie. It adds no evidence that one structure is superior. Try the same question for the top three. The membership stays the same and two ranks change.
+
+| Lab | Check this output in the chapter's `results/` | Interpretation |
+|---|---|---|
+| [Molecular dynamics](../05-computational-chemistry/docs/advanced.en.md) | Compare `md/dt1.csv` with `md/dt4.csv` at 51 matched times | Compare step sizes at equal physical times. Adjacent frames do not provide 51 independent repeats |
+| [Screening](../05-computational-chemistry/docs/virtual-screening.en.md) | Compare `score` and `alt_score` in `similarity/ranking.csv` | A tie at the cutoff can change who is retained |
+| [Quantum chemistry](../05-computational-chemistry/docs/foundations.en.md#qm) | Find the minimum `total_Eh` in `h2/coarse.csv` and `h2/fine.csv` | With the same basis, the sampled minimum moves from 0.75 to 0.71 Å. Grid refinement addresses spacing, leaving model error |
+
+Run `lab("advanced", 5)` to compare multiple starting conditions, representations and basis sets. Then choose [one of three writing workshops](../05-computational-chemistry/docs/manuscript.en.md) or [five reading assignments](../05-computational-chemistry/docs/papers-2026.en.md). Their invented data are for practice. See [the validation record](../05-computational-chemistry/docs/validation.md).
 
 ## Learning objectives and continuing work
 

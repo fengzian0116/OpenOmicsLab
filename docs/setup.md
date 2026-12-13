@@ -2,6 +2,23 @@
 
 [English](setup.en.md) · [首页](../README.md) · [依赖版本](tested-packages.csv)
 
+<a name="chemistry"></a>
+## 第五章 · 从 R 或终端启动
+
+只用 Python 可直接照[终端版](../05-computational-chemistry/README.md#先跑一次)操作，含 WSL 离线安装办法。已在 R 里学习的读者先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，重启 R，确认 `Sys.which("uv")` 能显示路径。然后在仓库根目录运行。
+
+```r
+source("lab.R", encoding = "UTF-8")
+lab("install", 5)
+lab("check", 5)
+out <- lab("run", 5)
+```
+
+- 首次安装由 uv 新建 Python 3.11.18 环境，按[版本锁](../05-computational-chemistry/requirements.txt)安装 18 个包。已有解释器只检查，不会改包。若上次安装中断，可能需另选新目录。装好后 `check`、`run`、`advanced` 均可离线运行。`all` 仍限前四章。
+- Windows 默认位置为 `05-computational-chemistry/.venv-311`。项目路径含中文等非 ASCII 字符时，R 入口优先用 `%LOCALAPPDATA%/OpenOmicsLab/venvs/ch05-311`，前提是该路径只有 ASCII 字符。本机测试中，中文虚拟环境路径会导致依赖检查通过后 OpenMM 仍无法加载 CPU 插件。带空格的英文路径可用。项目文件夹本身可保留中文名称。
+- Linux 和 WSL 默认用 `~/.venvs/openomicslab-05`。若另建了环境，在运行 `lab` 前执行 `Sys.setenv(OPENOMICSLAB_PYTHON = "D:/venvs/ch05/Scripts/python.exe")`，引号中填**自己的解释器完整路径**。Linux 下指向环境里的 `bin/python`。指定的解释器只检查，不装包。用 `Sys.unsetenv("OPENOMICSLAB_PYTHON")` 取消。
+- 看到 `READY` 再继续。若提示 CPU 插件不可用，先核对 `OPENMM_PLUGIN_DIR` 和虚拟环境路径。若版本缺失，按终端版另建新环境，再把解释器路径告诉 R。[用 R 核对实验结果](guide.md#chemistry)。
+
 ## 第一次打开
 
 下载 ZIP 后先解压。双击 `OpenOmicsLab.Rproj`，在 Console 运行 `getwd()` 和 `file.exists("start.R")`。后者应返回 TRUE。普通 R 用户可在“文件 → 改变工作目录”选择项目文件夹。R 代码块粘贴到 R 控制台，sh 和 powershell 代码块粘贴到终端，不要复制代码框外的提示符。

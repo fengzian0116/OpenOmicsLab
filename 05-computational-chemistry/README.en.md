@@ -2,6 +2,8 @@
 
 [中文](README.md) · **Illustrated DOCX**　[English, 100 pages](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.en.docx)　[中文](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.zh-CN.docx)　[Bilingual, 199 pages](https://raw.githubusercontent.com/fengzian0116/OpenOmicsLab/main/05-computational-chemistry/docs/05-computational-chemistry.bilingual.docx)　[All editions](docs/README.md)
 
+[Book home](../README.en.md) · [Start from R](../docs/setup.en.md#chemistry) · [Recheck a result in R](../docs/guide.en.md#chemistry) · [Word edition notes](docs/README.md)
+
 ![Class examples. Twelve cards become two, four trajectories are compared and a barrier is read in both directions.](docs/figures/cover.png)
 
 **Your assignment is a research manuscript.** Choose one of [three applied studies](docs/manuscript.en.md). Trace a figure to the data, prepare your own plot and write the first Results paragraph. Use the [writing and submission exercises](docs/submission.en.md) to specify the new evidence your own study would add.
@@ -26,7 +28,7 @@ The foundation labs use model particles, simple molecules and H₂. Paper worksh
 
 ## First run
 
-Open a terminal in the folder where you want to keep the project. You need Git and [uv](https://docs.astral.sh/uv/getting-started/installation/). The next two lines work in PowerShell and Bash. If you already have a checkout, skip cloning and start at the **repository root**, where you can see the `05-computational-chemistry` folder.
+If you already downloaded and extracted the [ZIP](https://github.com/fengzian0116/OpenOmicsLab/archive/refs/heads/main.zip), skip cloning and open the **repository root** containing `05-computational-chemistry`. Alternatively, use Git with the next two lines. Both routes need [uv](https://docs.astral.sh/uv/getting-started/installation/) for the setup below.
 
 ```text
 git clone https://github.com/fengzian0116/OpenOmicsLab.git
@@ -34,6 +36,8 @@ cd OpenOmicsLab
 ```
 
 **A · Windows 11 / PowerShell 7**. Most Windows readers only need this route. Create a dedicated Python environment. The variable `$py` holds its interpreter path and the leading `&` runs it. Run one line at a time and stop on any error.
+
+On Windows use an ASCII-only path for the environment. If the project path includes Chinese characters, replace the `$venv` line with `$venv = "$env:LOCALAPPDATA/OpenOmicsLab/venvs/ch05-311"` if this path is ASCII, or choose a fresh ASCII directory. Reuse that path whenever a later lesson sets `$py`. [Why this matters](../docs/setup.en.md#chemistry).
 
 ```powershell
 $c = "05-computational-chemistry"
@@ -43,6 +47,7 @@ uv venv --python 3.11.18 "$venv"
 uv pip sync --python "$py" --only-binary :all: "$c/requirements.txt"
 uv pip check --python "$py"
 & $py --version
+& $py "$c/scripts/check_env.py"
 ```
 
 **B · WSL2 / Ubuntu 26.04 x86-64**. Skip to the next heading if using Windows alone. PyPI timed out inside our WSL instance, so we tested the following offline installation. Open the same repository directory in both shells. In Windows PowerShell, use an existing Python with pip to download the Linux packages. This leaves the Windows Python installation unchanged.
@@ -62,9 +67,10 @@ uv venv --python 3.11.18 "$venv"
 uv pip sync --python "$py" --no-index --find-links "$c/.local/linux" --only-binary :all: "$c/requirements.txt"
 uv pip check --python "$py"
 "$py" --version
+"$py" "$c/scripts/check_env.py"
 ```
 
-Either route should report `Python 3.11.18` and a successful dependency check. The [direct dependencies](requirements.in) are listed separately from the [complete version lock](requirements.txt) used for installation. For a clean rebuild, set `venv` to a fresh directory name and run from that assignment onward. Keep `uv pip sync` away from existing work environments. When reopening a terminal, repeat just the first three variable assignments of the environment block.
+The tested interpreter is `Python 3.11.18`. The checker accepts 3.11.x and checks the 18 pinned versions, both input files and native libraries. Wait for `READY` before continuing. The [direct dependencies](requirements.in) are listed separately from the [complete version lock](requirements.txt) used for installation. For a clean rebuild, set `venv` to a fresh directory name and run from that assignment onward. Keep `uv pip sync` away from existing work environments. When reopening a terminal, repeat just the first three variable assignments of the environment block.
 
 ### Run all three labs with the first line, then verify with the second
 

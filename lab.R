@@ -4,10 +4,17 @@
 lab <- function(action = "check", module = "all", optional = FALSE) {
   chapters <- c("01-bulk", "02-single-cell", "03-spatial", "04-post-gwas")
   module <- as.character(module)
-  if (length(module) != 1L || !module %in% c("all", "1", "2", "3", "4"))
-    stop("Module must be 1, 2, 3, 4 or all.")
+  if (length(module) != 1L || !module %in% c("all", "1", "2", "3", "4", "5"))
+    stop("Choose 1–5 or all (R chapters 1–4) / 选择 1–5 或 all（R 章节 1–4）")
   if (length(action) != 1L || !action %in% c("check", "install", "run", "advanced"))
     stop("Use check, install, run or advanced.")
+  # Chapter 5 runs Python only on explicit request. Keep existing R-only calls unchanged.
+  # 仅选第 5 章时调用专用 Python 环境，保留 all 原有的四章 R 行为。
+  if (module == "5") {
+    if (!file.exists("R/chemistry.R")) stop("Open the repository root / 请打开仓库根目录")
+    source("R/chemistry.R", local = TRUE, encoding = "UTF-8")
+    return(invisible(chemistry_lab(action)))
+  }
   if (!identical(module, "all")) chapters <- chapters[as.integer(module)]
   if (!all(file.exists(file.path(chapters, "packages.csv"))))
     stop("Open the OpenOmicsLab folder first, then check getwd().")
@@ -106,7 +113,7 @@ lab <- function(action = "check", module = "all", optional = FALSE) {
 if (sys.nframe() == 0L) {
   args <- commandArgs(trailingOnly = TRUE)
   if (length(args) > 3L || (length(args) == 3L && args[3] != "--optional"))
-    stop("Usage: Rscript --vanilla lab.R check|install|run|advanced 1|2|3|4|all [--optional]")
+    stop("Usage: Rscript --vanilla lab.R check|install|run|advanced 1|2|3|4|5|all [--optional]")
   lab(if (length(args)) args[1] else "check",
       if (length(args) >= 2L) args[2] else "all", length(args) == 3L)
 }

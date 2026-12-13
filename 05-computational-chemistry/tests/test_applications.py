@@ -124,7 +124,10 @@ class Applied(unittest.TestCase):
         ref = [[0, 1, 2, 3, 4], [.1, 2, 3, 4, 5]]
         x = xvg_rows(b"@ title\n# test\n0 .2\n0.1 .3\n", 2, ref)
         self.assertEqual([p["delta_A"] for p in x], [0., 0.])
-        for raw in [b"0 0\n", b"0 0\n100 2\n", b"0 0\n0 1\n", b"0 0 1\n", b"0 -1\n"]:
+        # Distinct printed times can still refer to the same frame.
+        # 两个打印时间不同，仍可能落到同一帧。
+        for raw in [b"0 0\n", b"0 0\n100 2\n", b"0 0\n0 1\n", b"0 0 1\n", b"0 -1\n",
+                    b"0 .2\n.000001 .3\n"]:
             with self.assertRaises(ValueError):
                 xvg_rows(raw, 2, ref)
         self.assertEqual(windows(toy_trace())[1]["frames"], 481)
